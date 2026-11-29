@@ -137,7 +137,7 @@ def make(t):
     t = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Путешествия в самые красивые места на планете">', t, count=1)
     t = t.replace('</style>', CSS + '</style>', 1)
     # меню в шапке
-    a, b = cut(t, '    <nav>\n      <a href="#top">', '    </nav>')
+    a, b = cut(t, '    <nav>\n      <a href="#about">', '    </nav>')
     t = a + HEADER_NAV + b[len('    </nav>'):]
     # середина: от обложки до отзывов
     a, b = cut(t, '<section class="cover"', '<section class="sec" id="reviews">')
