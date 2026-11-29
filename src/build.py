@@ -26,8 +26,6 @@ PAGES = {
 REDIRECTS = {
     'iceland2027summer': 'iceland/2027summer/',
     'iceland2027sep': 'iceland/2027sep/',
-    'iceland_old': 'iceland/',
-    'iceland_apr': 'iceland/',
 }
 
 
