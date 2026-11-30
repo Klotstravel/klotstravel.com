@@ -4,10 +4,10 @@
 Страницы:
   /                      главная (копия главной Тильды, только Исландия) — src/main_page.py поверх src/template.html
   /iceland/              выбор поездки в Исландию — src/home.html
-  /iceland/2027summer/   «Исландия лето 2027» — src/template.html + src/program.json
-  /iceland/2027sep/      «Исландия сентябрь 2027» — то же + src/sep.json + фото img/sep/
+  /iceland2027summer/    «Исландия лето 2027» — src/template.html + src/program.json
+  /iceland2027sep/       «Исландия сентябрь 2027» — то же + src/sep.json + фото img/sep/
   /iceland/gear/, /iceland/faq/ — отдельные файлы, сборка их не трогает
-  /iceland2027summer/, /iceland2027sep/ — переходы со старых адресов Тильды
+  /iceland/2027summer/, /iceland/2027sep/ — переходы на /iceland2027summer/ и /iceland2027sep/ (адреса 29–30.11.2026)
 Запуск: python3 src/build.py [--pilot]
 По умолчанию — открыто для поисковиков; --pilot закрывает (noindex + robots.txt)."""
 import json, sys, pathlib, html
@@ -18,14 +18,14 @@ BASE = 'https://klotstravel.com/'
 
 # адрес страницы → (папка, своя папка фото)
 PAGES = {
-    'summer': ('iceland/2027summer', None),
-    'sep': ('iceland/2027sep', 'sep'),
+    'summer': ('iceland2027summer', None),
+    'sep': ('iceland2027sep', 'sep'),
     'main': ('', 'main'),
 }
 # старые адреса → новые (страницы-переходы)
 REDIRECTS = {
-    'iceland2027summer': 'iceland/2027summer/',
-    'iceland2027sep': 'iceland/2027sep/',
+    'iceland/2027summer': 'iceland2027summer/',
+    'iceland/2027sep': 'iceland2027sep/',
 }
 
 
@@ -61,8 +61,8 @@ def fix_paths(t, path):
                  ('url(img/', 'url(' + p + 'img/'), ('url(fonts/', 'url(' + p + 'fonts/'),
                  ('href="fonts/', 'href="' + p + 'fonts/'),
                  ('href="gear/"', 'href="' + p + 'iceland/gear/"'), ('href="faq/"', 'href="' + p + 'iceland/faq/"'),
-                 ('href="trip:summer"', 'href="' + p + 'iceland/2027summer/"'),
-                 ('href="trip:sep"', 'href="' + p + 'iceland/2027sep/"')]:
+                 ('href="trip:summer"', 'href="' + p + 'iceland2027summer/"'),
+                 ('href="trip:sep"', 'href="' + p + 'iceland2027sep/"')]:
         t = t.replace(a, b)
     return t
 
@@ -127,12 +127,12 @@ def main():
     (ROOT / 'iceland' / 'index.html').write_text(fix_paths(home, 'iceland'), encoding='utf-8')
     print('ok /iceland')
     for old, new in REDIRECTS.items():
-        (ROOT / old).mkdir(exist_ok=True)
+        (ROOT / old).mkdir(parents=True, exist_ok=True)
         (ROOT / old / 'index.html').write_text(redirect_page(new), encoding='utf-8')
     (ROOT / '404.html').write_text(redirect_page(''), encoding='utf-8')
     (ROOT / 'CNAME').write_text('klotstravel.com', encoding='utf-8')
     (ROOT / '.nojekyll').write_text('', encoding='utf-8')
-    urls = ['', 'iceland/', 'iceland/2027summer/', 'iceland/2027sep/', 'iceland/gear/', 'iceland/faq/']
+    urls = ['', 'iceland/', 'iceland2027summer/', 'iceland2027sep/', 'iceland/gear/', 'iceland/faq/']
     if public:
         (ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: ' + BASE + 'sitemap.xml\n', encoding='utf-8')
         (ROOT / 'sitemap.xml').write_text(
