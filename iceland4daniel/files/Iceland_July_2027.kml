@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Исландия 6-20 июля 2027 - Klots Travel</name><description>Точки маршрута по дням. klotstravel.com/iceland4daniel</description><Style id="placemark-red"><IconStyle><color>ff3539e5</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-pink"><IconStyle><color>ff601bd8</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-purple"><IconStyle><color>ffaa248e</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-deeppurple"><IconStyle><color>ffb1355e</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-blue"><IconStyle><color>ffe5881e</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-lightblue"><IconStyle><color>ffe59b03</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-cyan"><IconStyle><color>ffc1ac00</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-teal"><IconStyle><color>ff7b8900</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-green"><IconStyle><color>ff47a043</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-lime"><IconStyle><color>ff42b37c</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-yellow"><IconStyle><color>ff35d8fd</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-orange"><IconStyle><color>ff008cfb</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-deeporange"><IconStyle><color>ff1e51f4</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-brown"><IconStyle><color>ff414c6d</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="placemark-bluegray"><IconStyle><color>ff7a6e54</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Placemark><name>Д1 · Ресторан на ужин - Three Coats</name><description>Three coats
+Ресторан на ужин
+
+День 1, 06.07: Прилет</description><styleUrl>#placemark-red</styleUrl><Point><coordinates>-21.933783,64.142314,0</coordinates></Point></Placemark><Placemark><name>Д2 · Thingvellir National Park</name><description>Thingvellir National Park - национальный парк с разломом и местом первого парламента. Можно останавливаться на главной парковке и идти гулять. В принципе, здесь даже без разницы, что будет много людей.
+
+День 2, 07.07: Золотое кольцо</description><styleUrl>#placemark-pink</styleUrl><Point><coordinates>-21.129306,64.255694,0</coordinates></Point></Placemark><Placemark><name>Д2 · Úlfljótsvatnskirkja</name><description>Úlfljótsvatnskirkja - красивая церковь с красивым видом.
+
+День 2, 07.07: Золотое кольцо</description><styleUrl>#placemark-pink</styleUrl><Point><coordinates>-21.049218,64.099767,0</coordinates></Point></Placemark><Placemark><name>Д2 · Марс - Space place</name><description>Марс. Красный карьер, очень красочное место.
+
+День 2, 07.07: Золотое кольцо</description><styleUrl>#placemark-pink</styleUrl><Point><coordinates>-20.851624,64.059585,0</coordinates></Point></Placemark><Placemark><name>Д2 · Керид - Kerið Crater</name><description>Керид. Кратер с озером. Вообще, очень попсовое место, очень много людей, платный вход. В следующие дни у вас будут гораздо более крутые места, можно пропустить:)
+
+День 2, 07.07: Золотое кольцо</description><styleUrl>#placemark-pink</styleUrl><Point><coordinates>-20.885147,64.041279,0</coordinates></Point></Placemark><Placemark><name>Д2 · Mosfellskirkja</name><description>Mosfellskirkja - маленькая старая церковь
+
+День 2, 07.07: Золотое кольцо</description><styleUrl>#placemark-pink</styleUrl><Point><coordinates>-20.603414,64.126693,0</coordinates></Point></Placemark><Placemark><name>Д2 · Skálholtsdómkirkja - Skálholt Cathedral</name><description>Skálholtsdómkirkja - Skálholt Cathedral - шикарная церковь с большой историей
+
+День 2, 07.07: Золотое кольцо</description><styleUrl>#placemark-pink</styleUrl><Point><coordinates>-20.524612,64.125268,0</coordinates></Point></Placemark><Placemark><name>Д2 · Водопад Brúarfoss</name><description>Водопад Brúarfoss. Очень красивый водопад с синей водой. Платная парковка
+
+День 2, 07.07: Золотое кольцо</description><styleUrl>#placemark-pink</styleUrl><Point><coordinates>-20.515747,64.264303,0</coordinates></Point></Placemark><Placemark><name>Д2 · Гейзер - Strokkur Geyser</name><description>Гейзер. Останавливайтесь на дальней парковке по ходу движения, где написано, что для Guided Tour (никто не проверяет), она бесплатная
+
+День 2, 07.07: Золотое кольцо</description><styleUrl>#placemark-pink</styleUrl><Point><coordinates>-20.300721,64.312709,0</coordinates></Point></Placemark><Placemark><name>Д2 · Водопад Gullfoss</name><description>Gullfoss Waterfall Lookout
+Водопад Gullfoss. Если погода с солнцем, то его надо посещать именно во второй половине дня, так как тогда возможна радуга.
+
+День 2, 07.07: Золотое кольцо</description><styleUrl>#placemark-pink</styleUrl><Point><coordinates>-20.124432,64.326181,0</coordinates></Point></Placemark><Placemark><name>Д3 · Kerlingarfjöll</name><description>Поездка в настоящий Марс, самая большая геотермальная зона Исландии
+
+День 3, 08.07: Поездка в Kerlingarfjöll (Керлингарфьёдль)</description><styleUrl>#placemark-purple</styleUrl><Point><coordinates>-19.269440,64.636593,0</coordinates></Point></Placemark><Placemark><name>Д4 · Háifoss</name><description>Сначала к водопаду Háifoss - один из самых красивых водопадов Исландии, четвертый по высоте (122 метра). Посмотрели сверху и можно спуститься вниз в ущелье (тропа налево) - очень классный трек, снизу просто вау.
+
+День 4, 09.07: Поездка в Landmannalaugar (Ландманналойгар)</description><styleUrl>#placemark-deeppurple</styleUrl><Point><coordinates>-19.686822,64.207941,0</coordinates></Point></Placemark><Placemark><name>Д4 · The Highland Center Hrauneyjar</name><description>Едете дальше. По пути последнее место цивилизации
+
+День 4, 09.07: Поездка в Landmannalaugar (Ландманналойгар)</description><styleUrl>#placemark-deeppurple</styleUrl><Point><coordinates>-19.285049,64.196968,0</coordinates></Point></Placemark><Placemark><name>Д4 · Sigöldugljúfur</name><description>Sigoldufoss
+Sigöldugljúfur. Это так называемая “Долина слез”, я ее называю долина тысячи водопадов. Образовалась после появления водохранилища.
+
+День 4, 09.07: Поездка в Landmannalaugar (Ландманналойгар)</description><styleUrl>#placemark-deeppurple</styleUrl><Point><coordinates>-19.129550,64.169807,0</coordinates></Point></Placemark><Placemark><name>Д4 · Hnausapollur (Bláhylur) View Point</name><description>Hnausapollur (Bláhylur) View Point - озеро в кратере
+
+День 4, 09.07: Поездка в Landmannalaugar (Ландманналойгар)</description><styleUrl>#placemark-deeppurple</styleUrl><Point><coordinates>-19.033773,64.055451,0</coordinates></Point></Placemark><Placemark><name>Д4 · Ljótipollur</name><description>Ljótipollur View Point
+Ljótipollur - еще одно озеро в кратере
+
+День 4, 09.07: Поездка в Landmannalaugar (Ландманналойгар)</description><styleUrl>#placemark-deeppurple</styleUrl><Point><coordinates>-19.006505,64.037019,0</coordinates></Point></Placemark><Placemark><name>Д4 · кратер Stútur</name><description>Frostastaðavatn Scenic Viewpoint
+Вид на кратер Stútur
+
+День 4, 09.07: Поездка в Landmannalaugar (Ландманналойгар)</description><styleUrl>#placemark-deeppurple</styleUrl><Point><coordinates>-19.045757,64.013687,0</coordinates></Point></Placemark><Placemark><name>Д5 · Водопад Сельяландсфосс - Seljalandsfoss</name><description>Водопад Сельяландсфосс - за него можно зайти.
+
+День 5, 10.07: По югу до середины</description><styleUrl>#placemark-blue</styleUrl><Point><coordinates>-19.988569,63.615623,0</coordinates></Point></Placemark><Placemark><name>Д5 · Gljúfrabúi</name><description>К этим водопадам обязательно надеть дождевик и желательно дождевые штаны, особенно если будет ветрено, есть риск сильно промокнуть.
+
+День 5, 10.07: По югу до середины</description><styleUrl>#placemark-blue</styleUrl><Point><coordinates>-19.986449,63.620863,0</coordinates></Point></Placemark><Placemark><name>Д5 · Eyjafjallajökull Info Point</name><description>Eyjafjallajökull Info Point - точка с видом на знаменитый вулкан и ледник, инфо плакаты. Тут же кафешка Faxi Bakery. Очень вкусная выпечка, но долго ждать )
+
+День 5, 10.07: По югу до середины</description><styleUrl>#placemark-blue</styleUrl><Point><coordinates>-19.668578,63.542586,0</coordinates></Point></Placemark><Placemark><name>Д5 · Skógafoss</name><description>Skógafoss - один из самых красивых водопадов. Был в Игре престолов. Можно подняться по лестнице наверх. Здесь в ресторане можно пообедать, быстро и неплохо.
+
+День 5, 10.07: По югу до середины</description><styleUrl>#placemark-blue</styleUrl><Point><coordinates>-19.511371,63.532052,0</coordinates></Point></Placemark><Placemark><name>Д5 · Kvernufoss</name><description>Рядом с ним есть малоизвестный водопад Kvernufoss. К нему надо доехать. Он маленький, уютный, за него тоже можно зайти. Написано, что надо заплатить за парковку, но в 2026 году камер не было, поэтому можно не платить, конечно:)
+
+День 5, 10.07: По югу до середины</description><styleUrl>#placemark-blue</styleUrl><Point><coordinates>-19.480234,63.528942,0</coordinates></Point></Placemark><Placemark><name>Д5 · Loftsalahellir</name><description>Loftsalahellir Cave
+По пути пещера Loftsalahellir - ее видно с дороги слева, прикольный вид, изнутри форма как будто голова человека. Можно остановиться, подняться в горку к пещере.
+
+День 5, 10.07: По югу до середины</description><styleUrl>#placemark-blue</styleUrl><Point><coordinates>-19.151775,63.421925,0</coordinates></Point></Placemark><Placemark><name>Д5 · Dyrholaey</name><description>Dyrhólaey Viewpoint
+Dyrholaey - мыс Дирхолай.
+
+День 5, 10.07: По югу до середины</description><styleUrl>#placemark-blue</styleUrl><Point><coordinates>-19.128442,63.401458,0</coordinates></Point></Placemark><Placemark><name>Д5 · Reynisfjara</name><description>Reynisfjara Beach
+Reynisfjara - знаменитый черный пляж. Гуляем, фоткаемся. Опасайтесь волн, они очень коварные. И это не шутка:) В начале февраля этот пляж в большой степени смыло. Тем не менее, туда все равно стоит заехать, знаковое место.
+
+День 5, 10.07: По югу до середины</description><styleUrl>#placemark-blue</styleUrl><Point><coordinates>-19.071619,63.405740,0</coordinates></Point></Placemark><Placemark><name>Д5 · Vik</name><description>Также в Вике есть выход к пляжу, можно погулять, особенно когда хорошая погода. Людей здесь практически не будет и будут видны пальцы Тролля.
+
+День 5, 10.07: По югу до середины</description><styleUrl>#placemark-blue</styleUrl><Point><coordinates>-18.997440,63.417651,0</coordinates></Point></Placemark><Placemark><name>Д5 · Efri-Vík Bungalows</name><description>Например: Efri-Vík Bungalows
+
+День 5, 10.07: По югу до середины</description><styleUrl>#placemark-blue</styleUrl><Point><coordinates>-17.959882,63.774820,0</coordinates></Point></Placemark><Placemark><name>Д6 · Парковка у полей мха - Eldhraun Lavafeld - Parkplatz</name><description>Парковка у полей мха. С другой стороны дороги тоже есть парковка, но более туристическая. В этом же месте людей или совсем не будет, или почти не будет. Поставить машину и погулять.
+
+День 6, 11.07: Юг внутрь</description><styleUrl>#placemark-lightblue</styleUrl><Point><coordinates>-18.171880,63.742807,0</coordinates></Point></Placemark><Placemark><name>Д6 · Fjaðrárgljúfur</name><description>Fjaðrárgljúfur Viewpoint
+Fjaðrárgljúfur - потрясающий каньон.
+
+День 6, 11.07: Юг внутрь</description><styleUrl>#placemark-lightblue</styleUrl><Point><coordinates>-18.176940,63.779517,0</coordinates></Point></Placemark><Placemark><name>Д6 · Fjaðrárgljúfur parking</name><description>Основная парковка внизу
+
+День 6, 11.07: Юг внутрь</description><styleUrl>#placemark-lightblue</styleUrl><Point><coordinates>-18.171672,63.770285,0</coordinates></Point></Placemark><Placemark><name>Д6 · Fjaðrárgljúfur Parking TOP</name><description>Но можно поехать на парковку у самого верха. Смысла идти вдоль всего каньона и тратить на это время нет, весь основной вид сверху. В сентябре 2026 вверху тоже стали парковку менять, скорее всего, должна стать платной.
+
+День 6, 11.07: Юг внутрь</description><styleUrl>#placemark-lightblue</styleUrl><Point><coordinates>-18.168500,63.779552,0</coordinates></Point></Placemark><Placemark><name>Д6 · Thakgil</name><description>Поехать в каньон Thakgil  и сделать там хайк. Здесь есть описания
+
+День 6, 11.07: Юг внутрь</description><styleUrl>#placemark-lightblue</styleUrl><Point><coordinates>-18.900556,63.541944,0</coordinates></Point></Placemark><Placemark><name>Д7 · Gigjukvisl Bridge Memorial</name><description>Gígjukvísl
+Gigjukvisl Bridge Memorial - остатки моста, смытого селем из-за извержения, информационные плакаты. Впечатляющая история. Виды на ледник.
+
+День 7, 12.07: По югу до Hofn (Хёпн)</description><styleUrl>#placemark-cyan</styleUrl><Point><coordinates>-17.364942,63.939939,0</coordinates></Point></Placemark><Placemark><name>Д7 · Svínafellsjökull Parking</name><description>Svínafellsjökull Parking - точка парковки, потом тропа, идет до самого ледника. Можно очень близко подойти к леднику, но на сам ледник не заходите, опасно!
+
+День 7, 12.07: По югу до Hofn (Хёпн)</description><styleUrl>#placemark-cyan</styleUrl><Point><coordinates>-16.893411,63.999990,0</coordinates></Point></Placemark><Placemark><name>Д7 · Freysnes</name><description>Но сначала проехать чуть дальше, там сходить в туалет и есть кафешка.
+
+День 7, 12.07: По югу до Hofn (Хёпн)</description><styleUrl>#placemark-cyan</styleUrl><Point><coordinates>-16.896127,63.990343,0</coordinates></Point></Placemark><Placemark><name>Д7 · Hofskirkja</name><description>Hof Church
+Hofskirkja - одна из 4 старых торфяных церквей Исландии. Красиво. А еще есть туалет:)
+
+День 7, 12.07: По югу до Hofn (Хёпн)</description><styleUrl>#placemark-cyan</styleUrl><Point><coordinates>-16.706905,63.906953,0</coordinates></Point></Placemark><Placemark><name>Д7 · Mulagljufur Canyon</name><description>Mulagljufur Canyon
+
+День 7, 12.07: По югу до Hofn (Хёпн)</description><styleUrl>#placemark-cyan</styleUrl><Point><coordinates>-16.463889,63.989058,0</coordinates></Point></Placemark><Placemark><name>Д7 · Fjallsárlón Glacier Parking</name><description>Fjallsárlón Glacier Parking - парковка у красивой ледниковой Лагуны. Здесь снимали в том числе сцену из Игры престолов и кучу разных фильмов.
+
+День 7, 12.07: По югу до Hofn (Хёпн)</description><styleUrl>#placemark-cyan</styleUrl><Point><coordinates>-16.365923,64.016418,0</coordinates></Point></Placemark><Placemark><name>Д7 · Jökulsárlón Glacier Lagoon Boat Tours and Cafe</name><description>Здесь три парковки в сумме - у Лагуны, у Бриллиантового пляжа с одной и другой стороны моста. Оплата сразу за все три, терминал у Лагуны. Если с той стороны на пляже, где вы будете, не будет льдин, то можно попробовать переехать на другую сторону, может, будут там.
+
+День 7, 12.07: По югу до Hofn (Хёпн)</description><styleUrl>#placemark-cyan</styleUrl><Point><coordinates>-16.179274,64.048549,0</coordinates></Point></Placemark><Placemark><name>Д7 · Diamond Beach</name><description>Здесь три парковки в сумме - у Лагуны, у Бриллиантового пляжа с одной и другой стороны моста. Оплата сразу за все три, терминал у Лагуны. Если с той стороны на пляже, где вы будете, не будет льдин, то можно попробовать переехать на другую сторону, может, будут там.
+
+День 7, 12.07: По югу до Hofn (Хёпн)</description><styleUrl>#placemark-cyan</styleUrl><Point><coordinates>-16.177662,64.044334,0</coordinates></Point></Placemark><Placemark><name>Д7 · Carpark to Jökulsárlón</name><description>Есть еще одна парковочка, с которой можно посмотреть на льдины у другого берега лагуны, если они там будут.
+
+День 7, 12.07: По югу до Hofn (Хёпн)</description><styleUrl>#placemark-cyan</styleUrl><Point><coordinates>-16.215223,64.041527,0</coordinates></Point></Placemark><Placemark><name>Д7 · Pakkhús Restaurant</name><description>здесь живая очередь, в ожидании можно попить пива внизу.
+
+День 7, 12.07: По югу до Hofn (Хёпн)</description><styleUrl>#placemark-cyan</styleUrl><Point><coordinates>-15.204066,64.250221,0</coordinates></Point></Placemark><Placemark><name>Д8 · Точка из «Уолтера Митти»</name><description>ссылка на точку из Уолтера Митти, которую я сам нашел. Делюсь )
+
+День 8, 13.07: Восток до Egilsstaðir (Эгильсстадир)</description><styleUrl>#placemark-teal</styleUrl><Point><coordinates>-15.075840,64.288933,0</coordinates></Point></Placemark><Placemark><name>Д8 · Stokksnes Parking</name><description>Важно: если низкая облачность, вы будете видеть, что облака закрывают горы, то туда можно не ехать, пропадет вся магия места, не будет видно гор.
+
+День 8, 13.07: Восток до Egilsstaðir (Эгильсстадир)</description><styleUrl>#placemark-teal</styleUrl><Point><coordinates>-14.971536,64.243912,0</coordinates></Point></Placemark><Placemark><name>Д8 · Folaldafoss (ориентир, где свернуть)</name><description>Ориентир точка для того, куда свернуть
+
+День 8, 13.07: Восток до Egilsstaðir (Эгильсстадир)</description><styleUrl>#placemark-teal</styleUrl><Point><coordinates>-14.559445,64.803674,0</coordinates></Point></Placemark><Placemark><name>Д8 · Сейдисфьордюр - Seydisfjordur</name><description>По пути свернуть и заехать в городок Сейдисфьордюр. Знаменит видом на церковь с радужной дорожкой. А дорога к нему - очень красивый горный перевал.
+
+День 8, 13.07: Восток до Egilsstaðir (Эгильсстадир)</description><styleUrl>#placemark-teal</styleUrl><Point><coordinates>-14.009547,65.260231,0</coordinates></Point></Placemark><Placemark><name>Д8 · Водопад Хенгифосс - Hengifoss</name><description>Водопад Хенгифосс, один из самых высоких в Исландии, к нему трек, в гору, но оно того стоит. Трек часа на два.
+
+День 8, 13.07: Восток до Egilsstaðir (Эгильсстадир)</description><styleUrl>#placemark-teal</styleUrl><Point><coordinates>-14.879000,65.095600,0</coordinates></Point></Placemark><Placemark><name>Д8 · Hengifoss carpark</name><description>Парковка здесь:
+
+День 8, 13.07: Восток до Egilsstaðir (Эгильсстадир)</description><styleUrl>#placemark-teal</styleUrl><Point><coordinates>-14.880486,65.073380,0</coordinates></Point></Placemark><Placemark><name>Д8 · Borgarfjarðarhöfn</name><description>Borgarfjarðarhöfn
+
+День 8, 13.07: Восток до Egilsstaðir (Эгильсстадир)</description><styleUrl>#placemark-teal</styleUrl><Point><coordinates>-13.754518,65.542127,0</coordinates></Point></Placemark><Placemark><name>Д9 · Stuðlagil Canyon</name><description>Stuðlagil Cyn
+Stuðlagil Canyon
+
+День 9, 14.07: На север до Хусавика</description><styleUrl>#placemark-green</styleUrl><Point><coordinates>-15.257997,65.184376,0</coordinates></Point></Placemark><Placemark><name>Д9 · Stuðlagil (East Side Parking) - Klaustursel</name><description>Stuðlagil (East Side Parking) - Klaustursel - вот это правильная парковка, она с восточной стороны. Здесь небольшой трек, от парковки до каньона идти минут 40. Парковка платная.
+
+День 9, 14.07: На север до Хусавика</description><styleUrl>#placemark-green</styleUrl><Point><coordinates>-15.267539,65.176172,0</coordinates></Point></Placemark><Placemark><name>Д9 · Krafla</name><description>Krafla - озеро в кратере
+
+День 9, 14.07: На север до Хусавика</description><styleUrl>#placemark-green</styleUrl><Point><coordinates>-16.754420,65.717120,0</coordinates></Point></Placemark><Placemark><name>Д9 · Hverir</name><description>Hverir Parking
+Hverir - геотермальная зона
+
+День 9, 14.07: На север до Хусавика</description><styleUrl>#placemark-green</styleUrl><Point><coordinates>-16.806875,65.641790,0</coordinates></Point></Placemark><Placemark><name>Д9 · Vogafjós Farm Resort</name><description>Vogafjós Farm Resort - здесь можно поесть.
+
+День 9, 14.07: На север до Хусавика</description><styleUrl>#placemark-green</styleUrl><Point><coordinates>-16.922802,65.624139,0</coordinates></Point></Placemark><Placemark><name>Д9 · Grjótagjá</name><description>Grjótagjá - пещера из Игры престолов
+
+День 9, 14.07: На север до Хусавика</description><styleUrl>#placemark-green</styleUrl><Point><coordinates>-16.883041,65.626226,0</coordinates></Point></Placemark><Placemark><name>Д9 · Кратер Hverfjall</name><description>Hverfjall Volcano Trail
+Кратер Hverfjall - огромный черный кратер, на него можно подняться.
+
+День 9, 14.07: На север до Хусавика</description><styleUrl>#placemark-green</styleUrl><Point><coordinates>-16.874722,65.613513,0</coordinates></Point></Placemark><Placemark><name>Д9 · Geosea</name><description>Geosea - Geothermal Sea Baths
+В Хусавике есть интересная купальня-лагуна Geosea
+
+День 9, 14.07: На север до Хусавика</description><styleUrl>#placemark-green</styleUrl><Point><coordinates>-17.360522,66.052193,0</coordinates></Point></Placemark><Placemark><name>Д10 · Asbyrgi canyon</name><description>Asbyrgi parking
+Asbyrgi canyon - интересный каньон в форме подковы
+
+День 10, 15.07: Север, киты</description><styleUrl>#placemark-lime</styleUrl><Point><coordinates>-16.513301,66.001856,0</coordinates></Point></Placemark><Placemark><name>Д10 · Dettifoss Parking (East)</name><description>Dettifoss Parking (East) - самый мощный водопад Европы, здесь снимали фильм Прометей (смотрите самое начало, есть ролики на ютубе). Парковка с восточной стороны. Это важно, здесь можно подойти ближе, вид гораздо круче, чем с другой стороны. Долгая грунтовая дорога, но того стоит.
+
+День 10, 15.07: Север, киты</description><styleUrl>#placemark-lime</styleUrl><Point><coordinates>-16.379322,65.819024,0</coordinates></Point></Placemark><Placemark><name>Д10 · Selfoss</name><description>Еще чуть-чуть дальше водопад Selfoss
+
+День 10, 15.07: Север, киты</description><styleUrl>#placemark-lime</styleUrl><Point><coordinates>-16.386510,65.804576,0</coordinates></Point></Placemark><Placemark><name>Д11 · Водопад Godafoss</name><description>Goðafoss East Bank Parking
+Водопад Godafoss. Вообще, после всего увиденного, ничем особо не примечателен, так что можете много времени на него не тратить или вообще даже не останавливаться.
+
+День 11, 16.07: Дорога до Westfjords (Западные фьорды)</description><styleUrl>#placemark-yellow</styleUrl><Point><coordinates>-17.540482,65.683972,0</coordinates></Point></Placemark><Placemark><name>Д11 · Акюрейри - Akureyri</name><description>Проезжаете через город Акюрейри. Делать в нем особо нечего, обратите внимание на форму светофора красного света в форме сердца:)
+
+День 11, 16.07: Дорога до Westfjords (Западные фьорды)</description><styleUrl>#placemark-yellow</styleUrl><Point><coordinates>-18.087800,65.683500,0</coordinates></Point></Placemark><Placemark><name>Д11 · Сиглюфьордюр - Siglufjörður</name><description>Сиглюфьордюр
+
+День 11, 16.07: Дорога до Westfjords (Западные фьорды)</description><styleUrl>#placemark-yellow</styleUrl><Point><coordinates>-18.910287,66.150163,0</coordinates></Point></Placemark><Placemark><name>Д11 · Hofsós Sundlaug</name><description>Hofsós Sundlaug
+
+День 11, 16.07: Дорога до Westfjords (Западные фьорды)</description><styleUrl>#placemark-yellow</styleUrl><Point><coordinates>-19.410845,65.895781,0</coordinates></Point></Placemark><Placemark><name>Д11 · Grafarkirkja (The Oldest Church in Iceland)</name><description>Grafarkirkja (The Oldest Church in Iceland) - самая старая торфяная церковь Исландии
+
+День 11, 16.07: Дорога до Westfjords (Западные фьорды)</description><styleUrl>#placemark-yellow</styleUrl><Point><coordinates>-19.368303,65.869676,0</coordinates></Point></Placemark><Placemark><name>Д11 · Хвитсеркюр - Hvitserkur</name><description>Хвитсеркюр - плоская скала-носорог.
+
+День 11, 16.07: Дорога до Westfjords (Западные фьорды)</description><styleUrl>#placemark-yellow</styleUrl><Point><coordinates>-20.635244,65.606376,0</coordinates></Point></Placemark><Placemark><name>Д11 · Stóra-Ásgeirsá</name><description>Stóra-Ásgeirsá
+
+День 11, 16.07: Дорога до Westfjords (Западные фьорды)</description><styleUrl>#placemark-yellow</styleUrl><Point><coordinates>-20.606281,65.382102,0</coordinates></Point></Placemark><Placemark><name>Д12 · водопад Диньянди - Dynjandi Car Park</name><description>Самое главное - мощнейший водопад Диньянди
+
+День 12, 17.07: Западные Фьорды</description><styleUrl>#placemark-orange</styleUrl><Point><coordinates>-23.209018,65.736482,0</coordinates></Point></Placemark><Placemark><name>Д12 · Лаутрабьярг - Látrabjarg</name><description>Лаутрабьярг - это самый-самый край земли, самая западная точка Исландии
+
+День 12, 17.07: Западные Фьорды</description><styleUrl>#placemark-orange</styleUrl><Point><coordinates>-24.531698,65.502572,0</coordinates></Point></Placemark><Placemark><name>Д12 · Reykjafjarðarlaug Hot Pool</name><description>Reykjafjarðarlaug Hot Pool - бассейн, если они еще не надоели. Посреди нигде, дикий, бесплатный
+
+День 12, 17.07: Западные Фьорды</description><styleUrl>#placemark-orange</styleUrl><Point><coordinates>-23.469111,65.623116,0</coordinates></Point></Placemark><Placemark><name>Д12 · Ночевка (Airbnb)</name><description>Hjallavegur 1
+Ночевать, например, здесь:
+
+День 12, 17.07: Западные Фьорды</description><styleUrl>#placemark-orange</styleUrl><Point><coordinates>-23.129178,66.078115,0</coordinates></Point></Placemark><Placemark><name>Д13 · Brjánslækur ferry</name><description>Brjánslækur ferry
+
+День 13, 18.07: Западные Фьорды и на Snæfellsnes (Снайфедльснес)</description><styleUrl>#placemark-deeporange</styleUrl><Point><coordinates>-23.189922,65.530057,0</coordinates></Point></Placemark><Placemark><name>Д13 · Bygghamar guesthouses</name><description>Ночевка Bygghamar guesthouses
+
+День 13, 18.07: Западные Фьорды и на Snæfellsnes (Снайфедльснес)</description><styleUrl>#placemark-deeporange</styleUrl><Point><coordinates>-22.742074,65.041516,0</coordinates></Point></Placemark><Placemark><name>Д14 · Съезд на дорогу Берсерков</name><description>Bypass Rd. Lava Fields
+Вот здесь
+
+День 14, 19.07: Полуостров Снайфедльснес и дорога до Рейкьявика</description><styleUrl>#placemark-brown</styleUrl><Point><coordinates>-22.898089,64.965706,0</coordinates></Point></Placemark><Placemark><name>Д14 · Кратер с классным видом</name><description>здесь остановиться и подняться на кратер, классный вид
+
+День 14, 19.07: Полуостров Снайфедльснес и дорога до Рейкьявика</description><styleUrl>#placemark-brown</styleUrl><Point><coordinates>-22.916944,64.962278,0</coordinates></Point></Placemark><Placemark><name>Д14 · Kirkjufellsfoss Parking Lot</name><description>Гора из Игры престолов, можно сделать фотоколлаж (фото в конце документа). Самая фотографируемая гора Исландии, канонический вид с водопадиком на переднем плане.
+
+День 14, 19.07: Полуостров Снайфедльснес и дорога до Рейкьявика</description><styleUrl>#placemark-brown</styleUrl><Point><coordinates>-23.313300,64.927745,0</coordinates></Point></Placemark><Placemark><name>Д14 · Sæljós GK-2 from SANDGERÐI</name><description>Sæljós GK-2 from SANDGERÐI - корабль на берегу. Забавный небольшой, парковка бесплатная.
+
+День 14, 19.07: Полуостров Снайфедльснес и дорога до Рейкьявика</description><styleUrl>#placemark-brown</styleUrl><Point><coordinates>-23.806553,64.916978,0</coordinates></Point></Placemark><Placemark><name>Д14 · Ingjaldshólskirkja</name><description>Поворот к церкви Ingjaldshólskirkja на фоне ледника, красиво. Если еще будут цвести люпины - лучшее поле и виды. Еще увидите огромную радиомачту - это четвертое по высоте сооружение в Европе: почитать здесь
+
+День 14, 19.07: Полуостров Снайфедльснес и дорога до Рейкьявика</description><styleUrl>#placemark-brown</styleUrl><Point><coordinates>-23.857822,64.911569,0</coordinates></Point></Placemark><Placemark><name>Д14 · маяк Svörtuloft</name><description>Svörtuloft Lighthouse
+Оранжевый маяк Svörtuloft с потрясающими береговыми скалами.
+
+День 14, 19.07: Полуостров Снайфедльснес и дорога до Рейкьявика</description><styleUrl>#placemark-brown</styleUrl><Point><coordinates>-24.039096,64.863801,0</coordinates></Point></Placemark><Placemark><name>Д14 · Lóndrangar View Point</name><description>Lóndrangar View Point - обзорная площадка на крутые скалы, прямо рядом с парковкой, быстро
+
+День 14, 19.07: Полуостров Снайфедльснес и дорога до Рейкьявика</description><styleUrl>#placemark-brown</styleUrl><Point><coordinates>-23.775135,64.735397,0</coordinates></Point></Placemark><Placemark><name>Д14 · Arnarstapi Center and Snjófell Restaurant</name><description>Парковка возле ресторана. Можно сначала поесть, а потом идти гулять.
+
+День 14, 19.07: Полуостров Снайфедльснес и дорога до Рейкьявика</description><styleUrl>#placemark-brown</styleUrl><Point><coordinates>-23.630382,64.766426,0</coordinates></Point></Placemark><Placemark><name>Д14 · Búðakirkja</name><description>Búðakirkja - знаменитая черная церковь.
+
+День 14, 19.07: Полуостров Снайфедльснес и дорога до Рейкьявика</description><styleUrl>#placemark-brown</styleUrl><Point><coordinates>-23.384216,64.821654,0</coordinates></Point></Placemark><Placemark><name>Д14 · Ytri Tunga</name><description>Ytri Tunga - место наблюдения за тюленями. Платная парковка. Тюленей может и не быть, конечно, это природа. Но скорее будут, чем не будут )
+
+День 14, 19.07: Полуостров Снайфедльснес и дорога до Рейкьявика</description><styleUrl>#placemark-brown</styleUrl><Point><coordinates>-23.080318,64.802742,0</coordinates></Point></Placemark><Placemark><name>Д14 · Geirabakarí Kaffihús</name><description>Geirabakarí Kaffihús, Borgarnes
+Geirabakarí Kaffihús - кафе из фильма Уолтер Митти. Тут же можно повторить кадр с фонарем.
+
+День 14, 19.07: Полуостров Снайфедльснес и дорога до Рейкьявика</description><styleUrl>#placemark-brown</styleUrl><Point><coordinates>-21.920300,64.539600,0</coordinates></Point></Placemark><Placemark><name>Д15 · Sky Lagoon</name><description>Здесь есть самая крутая купальня Исландии - Sky Lagoon.
+
+День 15, 20.07: Рейкьявик и отъезд</description><styleUrl>#placemark-bluegray</styleUrl><Point><coordinates>-21.948600,64.116300,0</coordinates></Point></Placemark><Placemark><name>Д15 · Blue Lagoon</name><description>Сначала дорога до Голубой Лагуны. Там как раз будет видна и дамба, которую строили, чтобы защитить лагуну и завод от потоков лавы, и новая дорога.
+
+День 15, 20.07: Рейкьявик и отъезд</description><styleUrl>#placemark-bluegray</styleUrl><Point><coordinates>-22.447296,63.880718,0</coordinates></Point></Placemark><Placemark><name>Д15 · Гриндавик - Grindavik</name><description>Затем Гриндавик, город, который эвакуировали во время землетрясений и когда до него дошла лава
+
+День 15, 20.07: Рейкьявик и отъезд</description><styleUrl>#placemark-bluegray</styleUrl><Point><coordinates>-22.436000,63.843390,0</coordinates></Point></Placemark></Document></kml>

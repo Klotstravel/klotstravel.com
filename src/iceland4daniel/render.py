@@ -1,0 +1,209 @@
+"""Render the Iceland plan page + map files from plan.json and coords.json.
+Usage: python3 render.py plan.json coords.json outdir
+"""
+import json, sys, os, re, html, zipfile, datetime
+from points import collect, extra_for
+
+plan = json.load(open(sys.argv[1]))
+coords = json.load(open(sys.argv[2]))
+OUT = sys.argv[3]
+os.makedirs(os.path.join(OUT, 'files'), exist_ok=True)
+
+E = lambda s: html.escape(s, quote=True)
+WD = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс']
+YEAR = 2027
+
+# 15 colours, one per day (Organic Maps palette names + matching hex)
+PALETTE = [('red', 'e53935'), ('pink', 'd81b60'), ('purple', '8e24aa'), ('deeppurple', '5e35b1'),
+           ('blue', '1e88e5'), ('lightblue', '039be5'), ('cyan', '00acc1'), ('teal', '00897b'),
+           ('green', '43a047'), ('lime', '7cb342'), ('yellow', 'fdd835'), ('orange', 'fb8c00'),
+           ('deeporange', 'f4511e'), ('brown', '6d4c41'), ('bluegray', '546e7a')]
+
+def label_for(url, text):
+    if text.strip() != url.strip() and not text.strip().startswith('http'):
+        return None  # keep the author's own link text
+    if 'maps.app.goo.gl' in url or 'google.com/maps' in url:
+        return 'Google Maps'
+    if 'omaps.app' in url:
+        return 'Organic Maps'
+    host = re.sub(r'^https?://(www\.)?', '', url).split('/')[0]
+    return host
+
+def runs_html(runs):
+    out = []
+    for r in runs:
+        t = r['t']
+        if r['u']:
+            lab = label_for(r['u'], t)
+            if lab is None:
+                out.append(f'<a href="{E(r["u"])}" target="_blank" rel="noopener">{E(t)}</a>')
+            else:
+                cls = 'mapbtn' if lab in ('Google Maps', 'Organic Maps') else 'lnk'
+                out.append(f'<a class="{cls}" href="{E(r["u"])}" target="_blank" rel="noopener">{E(lab)}</a>')
+            continue
+        s = E(t).replace('\n', '<br>')
+        out.append(f'<strong>{s}</strong>' if r['b'] and t.strip() else s)
+    return ''.join(out)
+
+def is_linkline(p):
+    return all(r['u'] or not r['t'].strip() for r in p['runs']) and any(r['u'] for r in p['runs'])
+
+def all_bold(p):
+    txt = [r for r in p['runs'] if r['t'].strip() and not r['u']]
+    return bool(txt) and all(r['b'] for r in txt)
+
+def block_html(b):
+    has_map = any(r['u'] and ('goo.gl' in r['u'] or 'omaps' in r['u'] or 'google.com/maps' in r['u'])
+                  for p in b for r in p['runs'])
+    parts = []
+    lis = []
+    nonlocal_has = [False]
+    def flush():
+        if lis:
+            parts.append('<ul class="bl">' + ''.join(lis) + '</ul>'); lis.clear()
+    for p in b:
+        if p['bullet']:
+            lis.append('<li>' + runs_html(p['runs']) + '</li>'); continue
+        flush()
+        if is_linkline(p):
+            parts.append('<p class="links">' + runs_html(p['runs']) + '</p>')
+        else:
+            extra = ''
+            ex = extra_for(p['text'])
+            if ex and not any(r['u'] for r in p['runs']):
+                q = f"https://www.google.com/maps/search/?api=1&query={ex['lat']},{ex['lng']}"
+                extra = f' <a class="mapbtn" href="{E(q)}" target="_blank" rel="noopener">Google Maps</a>'
+                nonlocal_has[0] = True
+            parts.append('<p>' + runs_html(p['runs']) + extra + '</p>')
+    flush()
+    inner = ''.join(parts)
+    if has_map or nonlocal_has[0]:
+        return f'<div class="pl">{inner}</div>'
+    if len(b) == 1 and all_bold(b[0]) and not b[0]['bullet']:
+        return f'<div class="flag">{inner}</div>'
+    return f'<div class="tx">{inner}</div>'
+
+pts = collect(plan, coords)
+
+# ---------- KML ----------
+def kml(points, for_google):
+    st = []
+    for i, (nm, hx) in enumerate(PALETTE):
+        bgr = hx[4:6] + hx[2:4] + hx[0:2]
+        sid = f'placemark-{nm}'
+        st.append(f'<Style id="{sid}"><IconStyle><color>ff{bgr}</color><scale>1.1</scale>'
+                  f'<Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon>'
+                  f'</IconStyle></Style>')
+    folders = []
+    for day in plan['days']:
+        dp = [p for p in points if p['day'] == day['n']]
+        if not dp: continue
+        nm = PALETTE[(day['n'] - 1) % len(PALETTE)][0]
+        pms = []
+        for p in dp:
+            title = f"Д{day['n']} · {p['name']}"
+            desc = p['desc']
+            if p['gtitle'] and p['gtitle'] not in p['name']:
+                desc = (p['gtitle'] + '\n' + desc).strip()
+            desc = desc + f"\n\nДень {day['n']}, {day['dd']}.{day['mm']}: {day['title']}"
+            pms.append(f'<Placemark><name>{E(title)}</name><description>{E(desc)}</description>'
+                       f'<styleUrl>#placemark-{nm}</styleUrl>'
+                       f'<Point><coordinates>{p["lng"]:.6f},{p["lat"]:.6f},0</coordinates></Point></Placemark>')
+        if for_google:
+            folders.append(''.join(pms))  # one flat layer; day is in the name
+        else:
+            folders.append(f'<Folder><name>{E(day["heading"])}</name>{"".join(pms)}</Folder>')
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document>'
+            '<name>Исландия 6-20 июля 2027 - Klots Travel</name>'
+            '<description>Точки маршрута по дням. klotstravel.com/iceland4daniel</description>'
+            + ''.join(st) + ''.join(folders) + '</Document></kml>')
+
+open(os.path.join(OUT, 'files', 'Iceland_July_2027.kml'), 'w').write(kml(pts, True))
+with zipfile.ZipFile(os.path.join(OUT, 'files', 'Iceland_July_2027.kmz'), 'w', zipfile.ZIP_DEFLATED) as z:
+    z.writestr('doc.kml', kml(pts, False))
+# GPX as a universal fallback
+gpx = ['<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Klots Travel" xmlns="http://www.topografix.com/GPX/1/1">']
+for p in pts:
+    gpx.append(f'<wpt lat="{p["lat"]:.6f}" lon="{p["lng"]:.6f}"><name>{E("Д%d · %s" % (p["day"], p["name"]))}</name><desc>{E(p["desc"])}</desc></wpt>')
+gpx.append('</gpx>')
+open(os.path.join(OUT, 'files', 'Iceland_July_2027.gpx'), 'w').write('\n'.join(gpx))
+
+# ---------- page ----------
+days_html = []
+chips = []
+rail = []
+for day in plan['days']:
+    dt = datetime.date(YEAR, int(day['mm']), int(day['dd']))
+    wd = WD[dt.weekday()]
+    did = f'd{day["n"]}'
+    npts = len([p for p in pts if p['day'] == day['n']])
+    col = PALETTE[(day['n'] - 1) % len(PALETTE)][1]
+    chips.append(f'<button class="chip" data-t="{did}" aria-pressed="false"><b>{int(day["dd"])}.{day["mm"]}</b><span>{wd}</span></button>')
+    rail.append(f'<a href="#{did}" data-t="{did}"><i style="background:#{col}"></i><b>{int(day["dd"])}.{day["mm"]}</b> {E(day["title"])}</a>')
+    body = ''.join(block_html(b) for b in day['blocks'])
+    days_html.append(
+        f'<section class="panel" id="{did}" data-title="{E(day["title"])}">'
+        f'<div class="dayhead"><p class="kick">День {day["n"]} · {int(day["dd"])} июля, {wd}</p>'
+        f'<h2 class="where">{E(day["title"])}</h2>'
+        f'<p class="meta"><i class="dot" style="background:#{col}"></i>{npts} точек на карте этого дня</p></div>'
+        f'{body}'
+        f'<nav class="pn"></nav></section>')
+
+tips_html = ''.join(block_html(b) for b in plan['tips'])
+sites_html = ''.join(block_html(b) for b in plan['sites'])
+
+CAPS = ['', '', '', '', '', '', '', '', '']
+coll = ''.join(
+    f'<a class="ph" href="img/collage{i}.jpg" target="_blank" rel="noopener"><img src="img/collage{i}.jpg" loading="lazy" alt="Фотоколлаж {i}"></a>'
+    for i in range(1, plan['images'] + 1))
+
+maps_html = f'''
+<p>Все точки из программы собраны в файлы, по дням. У точки в названии стоит номер дня, например «Д5 · Skógafoss», а цвет метки свой у каждого дня. В описании точки - текст из программы.</p>
+<div class="dl">
+  <a class="dlb" href="files/Iceland_July_2027.kml" download><b>Для Google Карт</b><span>Iceland_July_2027.kml</span></a>
+  <a class="dlb" href="files/Iceland_July_2027.kmz" download><b>Для Maps.me и Organic Maps</b><span>Iceland_July_2027.kmz</span></a>
+</div>
+<p class="hint">Всего точек: {len(pts)}. Запасной формат для любых других навигаторов: <a href="files/Iceland_July_2027.gpx" download>Iceland_July_2027.gpx</a>.</p>
+
+<h3 class="sh">Google Карты</h3>
+<p>В приложение Google Карт файл напрямую не загрузить, это делается один раз через сайт Google My Maps на компьютере. После этого карта сама появится в телефоне.</p>
+<ol class="steps">
+  <li>На компьютере скачайте файл <b>Iceland_July_2027.kml</b> (кнопка выше).</li>
+  <li>Откройте <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">mymaps.google.com</a> и войдите в тот же Google-аккаунт, что на телефоне.</li>
+  <li>Нажмите <b>«Создать карту»</b> (Create a new map).</li>
+  <li>Слева, под «Слой без названия», нажмите <b>«Импорт»</b> и перетащите туда скачанный файл.</li>
+  <li>Вверху слева нажмите «Карта без названия» и назовите её, например, «Исландия».</li>
+  <li>На телефоне: приложение Google Карты → <b>«Сохранённое»</b> (или «Вы») → <b>«Карты»</b>. Там будет «Исландия» со всеми точками.</li>
+</ol>
+
+<h3 class="sh">Maps.me</h3>
+<ol class="steps">
+  <li>На телефоне скачайте файл <b>Iceland_July_2027.kmz</b> (кнопка выше).</li>
+  <li>Android: откройте его из уведомления о загрузке или из папки «Загрузки» и выберите Maps.me. iPhone: в приложении «Файлы» нажмите на файл → «Поделиться» → Maps.me.</li>
+  <li>Точки появятся в разделе <b>«Метки»</b> (Bookmarks).</li>
+  <li>Заранее скачайте в приложении офлайн-карту Исландии.</li>
+</ol>
+
+<h3 class="sh">Organic Maps</h3>
+<ol class="steps">
+  <li>Так же скачайте <b>Iceland_July_2027.kmz</b> и откройте его в Organic Maps.</li>
+  <li>Точки появятся в разделе <b>«Метки и треки»</b>, по дням.</li>
+  <li>Скачайте офлайн-карту Исландии. В настройках навигации отключите «Избегать грунтовых дорог».</li>
+</ol>
+'''
+
+TITLE = 'Исландия по дням'
+SUB = '6 - 20 июля 2027'
+
+page = open(os.path.join(os.path.dirname(__file__), 'template.html')).read()
+page = (page.replace('%%TITLE%%', E(TITLE)).replace('%%SUB%%', E(SUB))
+        .replace('%%CHIPS%%', ''.join(chips)).replace('%%RAIL%%', ''.join(rail))
+        .replace('%%DAYS%%', ''.join(days_html))
+        .replace('%%TIPS%%', tips_html).replace('%%SITES%%', sites_html)
+        .replace('%%SITES_TITLE%%', E(plan.get('sites_title', 'Полезные сайты')))
+        .replace('%%COLL_TITLE%%', E(plan.get('collages_title', 'Фотоколлажи')))
+        .replace('%%COLL%%', coll).replace('%%MAPS%%', maps_html)
+        .replace('%%NPTS%%', str(len(pts))))
+open(os.path.join(OUT, 'index.html'), 'w').write(page)
+json.dump(pts, open(os.path.join(OUT, '..', 'points_debug.json'), 'w'), ensure_ascii=False, indent=1)
+print('points', len(pts))

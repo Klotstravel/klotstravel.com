@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>%%TITLE%% · Klots Travel</title>
+<meta property="og:title" content="%%TITLE%%, %%SUB%%">
+<meta property="og:description" content="Программа поездки по дням, точки на карте и советы">
+<meta property="og:image" content="img/collage5.jpg">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#f1f4f5;--surface:#fff;--surface-2:#e6ecee;--ink:#14212a;--muted:#5a6d77;--line:#d2dbde;
+  --accent:#1f6f8b;--accent-ink:#fff;--flag:#a24b1a;--flag-bg:#f7ede4;
+  --font-display:"Spectral",Georgia,serif;--font-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--font-mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e161b;--surface:#162128;--surface-2:#1e2b33;--ink:#e3eaee;--muted:#93a7b1;--line:#2a3943;
+  --accent:#5fb7d4;--accent-ink:#06202a;--flag:#e3a376;--flag-bg:#2a2019;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.gut{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.bar{position:sticky;top:0;z-index:9;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar-in{max-width:1180px;margin:0 auto;padding-block:10px 0}
+.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.masthead h1{font-family:var(--font-display);font-weight:600;font-size:1.25rem;margin:0}
+.masthead .sub{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
+.strip::-webkit-scrollbar{display:none}
+.strip.sec{border-top:1px solid var(--line);padding-top:9px;padding-bottom:9px}
+.chip{flex:0 0 auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface-2);border:1px solid transparent;border-radius:7px;padding:5px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.2;min-width:46px}
+.chip b{font-family:var(--font-mono);font-weight:600;font-size:.92rem}
+.chip span{font-size:.63rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.chip.wide{flex-direction:row;padding:6px 13px}
+.chip.wide b{font-family:var(--font-body);font-weight:500;font-size:.85rem}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip[aria-pressed="true"] span{color:var(--accent-ink);opacity:.8}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.wrap{max-width:1180px;margin:0 auto;display:block}
+.rail{display:none}
+main{max-width:760px;margin:0 auto;padding-block:18px 56px}
+.dayhead{margin-bottom:18px}
+.kick{margin:0;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.where{font-family:var(--font-display);font-weight:600;font-size:1.65rem;line-height:1.2;margin:2px 0 4px;text-wrap:balance}
+.meta{color:var(--muted);font-size:.86rem;margin:0;display:flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+p{margin:0 0 8px}
+p:last-child{margin-bottom:0}
+.tx{margin:0 0 16px;max-width:66ch}
+.pl{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.pl strong{font-weight:600}
+.pl > p:first-child strong:first-child{font-size:1.04rem}
+.flag{background:var(--flag-bg);border-left:3px solid var(--flag);border-radius:0 8px 8px 0;padding:10px 13px;margin:0 0 14px}
+.flag strong{font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+a.mapbtn{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;font-weight:500;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:3px 9px;line-height:1.4;margin:2px 2px 2px 0;white-space:nowrap}
+a.mapbtn::before{content:"";width:8px;height:8px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:currentColor;display:inline-block}
+a.mapbtn:hover{background:var(--accent);color:var(--accent-ink)}
+a.lnk{font-size:.9rem;word-break:break-word}
+ul.bl{margin:0 0 10px;padding-left:20px}
+ul.bl li{margin-bottom:6px}
+.sh{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:26px 0 10px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.pn button{font:inherit;font-size:.86rem;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;max-width:48%;text-align:left}
+.pn button.nx{margin-left:auto;text-align:right}
+.pn button small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+.dl{display:grid;gap:10px;margin:14px 0 8px}
+.dlb{display:block;background:var(--accent);color:var(--accent-ink);text-decoration:none;border-radius:10px;padding:12px 15px}
+.dlb b{display:block;font-weight:600}
+.dlb span{font-family:var(--font-mono);font-size:.8rem;opacity:.85}
+.hint{color:var(--muted);font-size:.86rem}
+ol.steps{padding-left:22px;margin:0 0 10px}
+ol.steps li{margin-bottom:7px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
+.ph{display:block;border-radius:10px;overflow:hidden;background:var(--surface-2)}
+.ph img{display:block;width:100%;height:auto}
+.foot{color:var(--muted);font-size:.82rem;margin-top:34px;border-top:1px solid var(--line);padding-top:12px}
+.js .panel{display:none}
+.js .panel.on{display:block}
+.nojs-h{display:none}
+
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}.dl{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){
+  html{scroll-padding-top:90px}
+  .js .strip#days,.js .strip.sec{display:none}
+  .bar-in{padding-bottom:4px}
+  .wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;padding-top:22px}
+  .rail{display:block;position:sticky;top:110px;align-self:start;max-height:calc(100vh - 130px);overflow:auto;font-size:.88rem;padding-bottom:20px}
+  .rail a{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:7px;color:var(--ink);text-decoration:none;line-height:1.35}
+  .rail a i{flex:0 0 8px;height:8px;border-radius:50%;transform:translateY(-1px)}
+  .rail a b{font-family:var(--font-mono);font-weight:600;font-size:.8rem;flex:0 0 40px}
+  .rail a:hover{background:var(--surface-2)}
+  .rail a.on{background:var(--accent);color:var(--accent-ink)}
+  .rail hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+  main{max-width:820px;margin:0;padding-top:4px}
+  .where{font-size:2rem}
+  .grid{grid-template-columns:1fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in gut">
+    <div class="masthead"><h1>%%TITLE%%</h1><div class="sub">%%SUB%%</div></div>
+    <div class="strip" id="days" role="group" aria-label="Дни">%%CHIPS%%</div>
+    <div class="strip sec" id="secs" role="group" aria-label="Разделы">
+      <button class="chip wide" data-t="tips" aria-pressed="false"><b>Общие советы</b></button>
+      <button class="chip wide" data-t="maps" aria-pressed="false"><b>Карты и точки</b></button>
+      <button class="chip wide" data-t="photos" aria-pressed="false"><b>Фотоколлажи</b></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap gut">
+<nav class="rail" aria-label="Дни">%%RAIL%%<hr>
+  <a href="#tips" data-t="tips"><i style="background:var(--muted)"></i><b></b>Общие советы</a>
+  <a href="#maps" data-t="maps"><i style="background:var(--muted)"></i><b></b>Карты и точки</a>
+  <a href="#photos" data-t="photos"><i style="background:var(--muted)"></i><b></b>Фотоколлажи</a>
+</nav>
+<main>
+%%DAYS%%
+<section class="panel" id="tips" data-title="Общие советы">
+  <div class="dayhead"><p class="kick">В дорогу</p><h2 class="where">Общие советы</h2></div>
+  %%TIPS%%
+  <h3 class="sh">%%SITES_TITLE%%</h3>
+  %%SITES%%
+  <nav class="pn"></nav>
+</section>
+<section class="panel" id="maps" data-title="Карты и точки">
+  <div class="dayhead"><p class="kick">%%NPTS%% точек</p><h2 class="where">Карты и точки</h2></div>
+  %%MAPS%%
+  <nav class="pn"></nav>
+</section>
+<section class="panel" id="photos" data-title="Фотоколлажи">
+  <div class="dayhead"><p class="kick">Вдохновение</p><h2 class="where">%%COLL_TITLE%%</h2></div>
+  <div class="grid">%%COLL%%</div>
+  <nav class="pn"></nav>
+</section>
+<p class="foot">Программу составил Петр Клоц, <a href="https://klotstravel.com">Klots Travel</a>. Часы работы, цены и расписания паромов могут поменяться, перед поездкой проверьте их на сайтах.</p>
+</main>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var ids=panels.map(function(p){return p.id});
+  var btns=[].slice.call(document.querySelectorAll('[data-t]'));
+  function show(id,scroll){
+    if(ids.indexOf(id)<0) id=ids[0];
+    panels.forEach(function(p){p.classList.toggle('on',p.id===id)});
+    btns.forEach(function(b){
+      var on=b.getAttribute('data-t')===id;
+      if(b.tagName==='BUTTON') b.setAttribute('aria-pressed',on?'true':'false'); else b.classList.toggle('on',on);
+      if(on && b.tagName==='BUTTON' && b.scrollIntoView){ try{b.scrollIntoView({block:'nearest',inline:'center'})}catch(e){} }
+    });
+    var i=ids.indexOf(id), cur=panels[i], nav=cur.querySelector('.pn');
+    if(nav){
+      nav.innerHTML='';
+      if(i>0){var a=document.createElement('button');a.innerHTML='<small>← назад</small>'+panels[i-1].getAttribute('data-title');a.onclick=function(){go(ids[i-1])};nav.appendChild(a)}
+      if(i<ids.length-1){var b=document.createElement('button');b.className='nx';b.innerHTML='<small>дальше →</small>'+panels[i+1].getAttribute('data-title');b.onclick=function(){go(ids[i+1])};nav.appendChild(b)}
+    }
+    if(scroll) window.scrollTo(0,0);
+  }
+  function go(id){ if(history.replaceState) history.replaceState(null,'','#'+id); else location.hash=id; show(id,true); }
+  btns.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();go(b.getAttribute('data-t'))})});
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1),true)});
+  show(location.hash.slice(1)||ids[0],false); window.scrollTo(0,0); setTimeout(function(){window.scrollTo(0,0)},0);
+})();
+</script>
+</body>
+</html>
