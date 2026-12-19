@@ -242,7 +242,7 @@ maps_html = f'''
 TITLE = plan['title'] or 'Исландия'
 SUB = f'Klots Travel · {len(plan["days"])} дней · {len(pts)} точек на карте'
 
-tips_all = '<img class="hero" src="img/collage2.jpg" alt="">' + tips_html + f'<h3 class="sh">{E(plan.get("sites_title", "Полезные сайты"))}</h3>' + sites_html
+tips_all = tips_html + f'<h3 class="sh">{E(plan.get("sites_title", "Полезные сайты"))}</h3>' + sites_html
 coll_all = f'<p class="hint">{E(plan.get("collages_title", "Фотоколлажи"))}</p><div class="grid">{coll}</div>'
 general = ('<section class="panel" id="p-general" data-id="general" data-short="Общее" data-title="Общее">'
            '<div class="dayhead"><div class="num gen">i</div><p class="kick">Советы, карты, фотоколлажи, заметки</p><h2 class="where">Общее</h2></div>'
