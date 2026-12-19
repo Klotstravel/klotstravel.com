@@ -11,4 +11,7 @@
    Места без ссылки - словарь EXTRA в points.py; свои названия точек - NAMES в points.py.
 4. `python3 render.py plan.json coords.json ../../iceland4daniel` - пересобирает index.html и файлы карт
    (files/*.kml для Google My Maps, *.kmz для Maps.me / Organic Maps, *.gpx). Картинки коллажей лежат в iceland4daniel/img.
-5. Проверить в браузере (телефон и компьютер), commit, push.
+5. Проверка перед публикацией (обязательно, требование Петра):
+   - `python3 layout_check.py http://localhost:8765/` (страница запущена через `python3 -m http.server 8765` в папке iceland4daniel) - кликает каждый день, вкладку и пункт меню на 8 ширинах экрана; должно быть «OK: nothing moves». Ничего не должно сдвигаться при переходах.
+   - Отдельный агент - специалист по UX и дизайну сайтов - проходит весь сайт, нажимает каждый элемент и даёт отчёт; исправить найденное до публикации.
+6. commit, push.

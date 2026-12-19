@@ -167,6 +167,10 @@ def notes_html(pid):
 EMPTY_HOUSE = '<p class="empty">Пока ничего нет. Когда жилье будет забронировано, здесь появится ссылка на Booking или Airbnb.</p>'
 EMPTY_SHOP = '<p class="empty">В этот день отдельно про магазины ничего нет. Общие советы про супермаркеты - в разделе «Общее».</p>'
 
+def npl(n):
+    w = 'точка' if n % 10 == 1 and n % 100 != 11 else ('точки' if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else 'точек')
+    return f'{n} {w}'
+
 days_html = []
 chips = ['<button class="chip gen" data-t="general" aria-pressed="false"><b>Общее</b><span>советы</span></button>']
 rail = ['<a href="#general" data-t="general"><i style="background:var(--ink)"></i><b></b>Общее: советы, карты, коллажи</a><hr>']
@@ -184,9 +188,9 @@ for day in plan['days']:
     if hb: house += '<p class="empty">Когда жилье будет забронировано, здесь появится ссылка на бронь.</p>' if not any('booking' in (r['u'] or '') or 'airbnb' in (r['u'] or '') for b in hb for p in b for r in p['runs']) else ''
     shops = ''.join(block_html(b) for b in sb) or EMPTY_SHOP
     days_html.append(
-        f'<section class="panel" id="p-{did}" data-id="{did}" data-title="{E(day["title"])}">'
+        f'<section class="panel" id="p-{did}" data-id="{did}" data-short="{int(day["dd"])}.{day["mm"]}" data-title="{E(day["title"])}">'
         f'<div class="dayhead"><div class="num" style="background:#{col}">{day["n"]}</div>'
-        f'<p class="kick">День {day["n"]} · {int(day["dd"])} июля, {wd} · {npts} точек на карте</p>'
+        f'<p class="kick">День {day["n"]} · {int(day["dd"])} июля, {wd}<span class="kp"> · {npl(npts)} на карте</span></p>'
         f'<h2 class="where">{E(day["title"])}</h2></div>'
         + tabs_html(did, [('desc', 'Описание', desc, None), ('house', 'Жилье', house, None),
                           ('shops', 'Магазины', shops, None), ('notes', 'Заметки', notes_html(did), None)])
@@ -238,13 +242,12 @@ maps_html = f'''
 TITLE = plan['title'] or 'Исландия'
 SUB = f'Klots Travel · {len(plan["days"])} дней · {len(pts)} точек на карте'
 
-tips_all = tips_html + f'<h3 class="sh">{E(plan.get("sites_title", "Полезные сайты"))}</h3>' + sites_html
+tips_all = '<img class="hero" src="img/collage2.jpg" alt="">' + tips_html + f'<h3 class="sh">{E(plan.get("sites_title", "Полезные сайты"))}</h3>' + sites_html
 coll_all = f'<p class="hint">{E(plan.get("collages_title", "Фотоколлажи"))}</p><div class="grid">{coll}</div>'
-general = ('<section class="panel" id="p-general" data-id="general" data-title="Общее">'
-           '<img class="hero" src="img/collage2.jpg" alt="">'
-           '<div class="dayhead"><div class="num gen">i</div><p class="kick">Советы, карты для навигаторов, фотоколлажи, заметки</p><h2 class="where">Общее</h2></div>'
-           + tabs_html('general', [('tips', 'Советы', tips_all, None), ('maps', 'Карты и точки', maps_html, None),
-                                   ('photos', 'Фотоколлажи', coll_all, None), ('notes', 'Заметки', notes_html('general'), None)])
+general = ('<section class="panel" id="p-general" data-id="general" data-short="Общее" data-title="Общее">'
+           '<div class="dayhead"><div class="num gen">i</div><p class="kick">Советы, карты, фотоколлажи, заметки</p><h2 class="where">Общее</h2></div>'
+           + tabs_html('general', [('tips', 'Советы', tips_all, None), ('maps', 'Карты', maps_html, None),
+                                   ('photos', 'Фото', coll_all, None), ('notes', 'Заметки', notes_html('general'), None)])
            + '<nav class="pn"></nav></section>')
 page = open(os.path.join(os.path.dirname(__file__), 'template.html')).read()
 page = (page.replace('%%TITLE%%', E(TITLE)).replace('%%SUB%%', E(SUB))
