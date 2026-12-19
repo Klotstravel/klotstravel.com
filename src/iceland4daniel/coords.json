@@ -514,5 +514,35 @@
   "lng": -15.07584,
   "title": "",
   "final": ""
+ },
+ "https://maps.app.goo.gl/hnbFZbkxpkZTrTTV6": {
+  "lat": 63.8192048,
+  "lng": -22.6845048,
+  "title": "Gunnuhver Hot Springs",
+  "final": "https://www.google.com/maps/place/Gunnuhver+Hot+Springs/@63.8192071,-22.6870797,691m/data=!3m1!1e3!4m6!3m5!1s0x4929e443df9e8eaf:0x5aa726154eb9a07d!8m2!3d63.8192048!4d-22.6845048!16s%2Fg%2F11c5bjbz35?authuser=0&entry=tts&skid=c7c97ec1-ef9e-460a-835b-d2cfbeffe542"
+ },
+ "https://maps.app.goo.gl/nb6L4W9kLuchLEd57": {
+  "lat": 63.8125011,
+  "lng": -22.7156221,
+  "title": "Valahnúkamöl",
+  "final": "https://www.google.com/maps/place/Valahn%C3%BAkam%C3%B6l/@63.811839,-22.7178985,822m/data=!3m1!1e3!4m6!3m5!1s0x4929e44a6137df7b:0x430de79c66e4ab38!8m2!3d63.8125011!4d-22.7156221!16s%2Fg%2F11g9gzjncy?authuser=0&entry=tts&skid=89994f67-a54b-448d-8c10-dbdbc48dcbc2"
+ },
+ "https://maps.app.goo.gl/ZGteZ495kWvdgEjM6": {
+  "lat": 63.8453764,
+  "lng": -22.6818174,
+  "title": "Stampar",
+  "final": "https://www.google.com/maps/place/Stampar/@63.8453787,-22.6843923,690m/data=!3m1!1e3!4m6!3m5!1s0x4929e48f31200637:0xf804879cf99658d1!8m2!3d63.8453764!4d-22.6818174!16s%2Fg%2F11fy4nk_zm?authuser=0&entry=tts&skid=f01624e5-5244-4d7b-bb9a-b01b6ea6469b"
+ },
+ "https://maps.app.goo.gl/LvzrJ2vvc3xzrqHt9": {
+  "lat": 63.8683194,
+  "lng": -22.6755167,
+  "title": "Bridge Between Continents",
+  "final": "https://www.google.com/maps/place/Bridge+Between+Continents/@63.8683217,-22.6780916,690m/data=!3m1!1e3!4m6!3m5!1s0x4929e35f7cf418dd:0x5537467be7e756c9!8m2!3d63.8683194!4d-22.6755167!16s%2Fg%2F1tcxp7tz?authuser=0&entry=tts&skid=46a27fd6-c1c1-4bca-8210-912213aeb8d0"
+ },
+ "https://maps.app.goo.gl/Q411tmkvv8FEK1Xr8": {
+  "lat": 64.0829471,
+  "lng": -22.6936508,
+  "title": "Garður Old Lighthouse",
+  "final": "https://www.google.com/maps/place/Gar%C3%B0ur+Old+Lighthouse/@64.0829494,-22.6962257,685m/data=!3m1!1e3!4m6!3m5!1s0x48d60001c7851265:0x8e4f97d950014458!8m2!3d64.0829471!4d-22.6936508!16s%2Fg%2F11byvb52db?authuser=0&entry=tts&skid=ccde98f8-0a69-4575-b518-f22956857c5d"
  }
 }

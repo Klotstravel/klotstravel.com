@@ -129,7 +129,7 @@ gpx.append('</gpx>')
 open(os.path.join(OUT, 'files', 'Iceland_July_2027.gpx'), 'w').write('\n'.join(gpx))
 
 # ---------- page ----------
-HOUSE = re.compile(r'жиль|ночев|ночлег|отель|заселит|приезд в дом|booking|airbnb|bungalows|guesthouse', re.I)
+HOUSE = re.compile(r'жиль|ночев|ночлег|отель|хостел|гостиниц|заселит|приезд в дом|booking|airbnb|bungalows|guesthouse', re.I)
 SHOP = re.compile(r'продукт|супермаркет|kronan|bonus|netto|закуп|магазин', re.I)
 
 def pick(blocks, rx):
@@ -210,7 +210,7 @@ maps_html = f'''
   <a class="dlb" href="files/Iceland_July_2027.kml" download><b>Для Google Карт</b><span>Iceland_July_2027.kml</span></a>
   <a class="dlb" href="files/Iceland_July_2027.kmz" download><b>Для Maps.me и Organic Maps</b><span>Iceland_July_2027.kmz</span></a>
 </div>
-<p class="hint">Всего точек: {len(pts)}. Запасной формат для любых других навигаторов: <a href="files/Iceland_July_2027.gpx" download>Iceland_July_2027.gpx</a>.</p>
+<p class="hint">Всего на карте: {npl(len(pts))}. Запасной формат для любых других навигаторов: <a href="files/Iceland_July_2027.gpx" download>Iceland_July_2027.gpx</a>.</p>
 
 <h3 class="sh">Google Карты</h3>
 <p>В приложение Google Карт файл напрямую не загрузить, это делается один раз через сайт Google My Maps на компьютере. После этого карта сама появится в телефоне.</p>
@@ -240,7 +240,7 @@ maps_html = f'''
 '''
 
 TITLE = plan['title'] or 'Исландия'
-SUB = f'Klots Travel · {len(plan["days"])} дней · {len(pts)} точек на карте'
+SUB = f'Klots Travel · {len(plan["days"])} дней · {npl(len(pts))} на карте'
 
 tips_all = tips_html + f'<h3 class="sh">{E(plan.get("sites_title", "Полезные сайты"))}</h3>' + sites_html
 coll_all = f'<p class="hint">{E(plan.get("collages_title", "Фотоколлажи"))}</p><div class="grid">{coll}</div>'
