@@ -299,5 +299,8 @@ mapdata = {
 }
 os.makedirs(os.path.join(OUT, 'files'), exist_ok=True)
 json.dump(mapdata, open(os.path.join(OUT, 'files', 'map.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+import hashlib
+_mv = hashlib.md5(open(os.path.join(OUT, 'files', 'map.json'), 'rb').read()).hexdigest()[:10]
+_ix = os.path.join(OUT, 'index.html'); _t = open(_ix).read().replace('%%MAPV%%', _mv); open(_ix, 'w').write(_t)
 json.dump(pts, open(os.path.join(OUT, '..', 'points_debug.json'), 'w'), ensure_ascii=False, indent=1)
 print('points', len(pts))

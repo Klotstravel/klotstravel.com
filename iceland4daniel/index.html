@@ -316,7 +316,7 @@ a.onmap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     mapState={};
     loadCss('lib/leaflet.css'); loadCss('lib/MarkerCluster.css');
     Promise.all([loadJs('lib/leaflet.js').then(function(){return loadJs('lib/leaflet.markercluster.js')}),
-                 fetch('files/map.json').then(function(r){return r.json()})]).then(function(res){ build(el,res[1]); },
+                 fetch('files/map.json?v=28e670c2af').then(function(r){return r.json()})]).then(function(res){ build(el,res[1]); },
       function(){ el.querySelector('.mload').textContent='Карта не загрузилась. Проверьте интернет и обновите страницу.'; });
   }
   function build(el,D){
