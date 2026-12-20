@@ -3,7 +3,7 @@ Usage: python3 render.py plan.json coords.json outdir
 """
 import json, sys, os, re, html, zipfile, datetime
 from points import collect, extra_for
-from routes import routes_for
+from routes import routes_for, overnights, AIRPORT, is_house
 
 plan = json.load(open(sys.argv[1]))
 coords = json.load(open(sys.argv[2]))
@@ -209,9 +209,9 @@ coll = ''.join(
 maps_html = f'''
 <!--MAP-->
 <div class="mapbox">
-  <div class="mf" role="toolbar" aria-label="Фильтр по дням"><button data-f="0" aria-pressed="true">Все дни</button>{''.join(f'<button data-f="{d["n"]}" aria-pressed="false" style="--c:#{PALETTE[(d["n"]-1)%len(PALETTE)][1]}"><i></i>{d["n"]}</button>' for d in plan['days'])}</div>
+  <div class="mf" role="toolbar" aria-label="Фильтр по дням"><button data-f="0" aria-pressed="true">Все</button>{''.join(f'<button data-f="{d["n"]}" aria-pressed="false" style="--c:#{PALETTE[(d["n"]-1)%len(PALETTE)][1]}"><i></i>{d["n"]}</button>' for d in plan['days'])}</div>
   <div id="map" class="map" aria-label="Карта точек поездки"><p class="mload">Загружаю карту…</p></div>
-  <p class="hint mh">Цветной кружок - точка, цифра в нём - номер дня, домик - жильё. Белый кружок - несколько точек рядом, нажмите на него, чтобы приблизить. Нажмите на точку, чтобы увидеть описание.</p>
+  <p class="hint mh">Цветной кружок - точка, цифра в нём - номер дня, домик - ночевка, самолетик - аэропорт. Белый кружок - несколько точек рядом, нажмите на него, чтобы приблизить. Нажмите на точку, чтобы увидеть описание.</p>
 </div>
 <!--/MAP-->
 <h3 class="sh">Файлы для навигаторов</h3>
@@ -272,10 +272,29 @@ open(os.path.join(OUT, 'index.html'), 'w').write(page)
 def kind(p):
     t = p['name'] + ' ' + p['desc']
     return 'h' if HOUSE.search(t) and not SHOP.search(t) else ''
+for p in pts:
+    p['k'] = kind(p)
+for p in pts:
+    if is_house(p): p['k'] = 'h'
+_days = [d['n'] for d in plan['days']]
+_on = overnights(pts, _days)
+def gq(a, o): return f'https://www.google.com/maps/search/?api=1&query={a},{o}'
+mpts = []
+_ap = {'d': 1, 'n': AIRPORT[0] + ' - прилет', 't': 'Начало поездки: прилет, получение машины.', 'u': gq(AIRPORT[1], AIRPORT[2]), 'a': AIRPORT[1], 'o': AIRPORT[2], 'k': 'a'}
+mpts.append(_ap)
+for d in _days:
+    for p in pts:
+        if p['day'] == d:
+            mpts.append({'d': d, 'n': p['name'], 't': p['desc'][:220], 'u': p['url'], 'a': round(p['lat'], 5), 'o': round(p['lng'], 5), 'k': p['k']})
+    o = _on.get(d)
+    if o and not o['real'] and not o.get('copy'):
+        mpts.append({'d': d, 'n': o['name'] if o['real'] else 'Ночевка - ' + o['name'], 't': ('Та же ночевка, что накануне.' if o.get('copy') else 'Жилье пока не выбрано, точка - центр городка. После брони здесь будет точный адрес.'),
+                     'u': gq(o['lat'], o['lng']), 'a': o['lat'], 'o': o['lng'], 'k': 'h'})
+mpts.append(dict(_ap, d=_days[-1], n=AIRPORT[0] + ' - вылет', t='Сдать машину и улететь.'))
 mapdata = {
     'days': [{'n': d['n'], 't': d['title'], 'd': f'{int(d["dd"])} июля, ' + WD[datetime.date(YEAR, int(d['mm']), int(d['dd'])).weekday()],
               'c': '#' + PALETTE[(d['n'] - 1) % len(PALETTE)][1]} for d in plan['days']],
-    'pts': [{'d': p['day'], 'n': p['name'], 't': p['desc'][:220], 'u': p['url'], 'a': round(p['lat'], 5), 'o': round(p['lng'], 5), 'k': kind(p)} for p in pts],
+    'pts': mpts,
     'r': {str(k): v for k, v in routes_for(pts).items()},
 }
 os.makedirs(os.path.join(OUT, 'files'), exist_ok=True)

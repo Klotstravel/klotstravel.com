@@ -142,10 +142,11 @@ ol.steps li{margin-bottom:7px}
 
 /* ---------- interactive map ---------- */
 .mapbox{margin:0 0 8px}
-.mf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin:0}
+.mf{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin:0;cursor:grab;user-select:none;-webkit-user-select:none}
+.mf.drag{cursor:grabbing}.mf.drag button{pointer-events:none}
 .mf::-webkit-scrollbar{display:none}
-.mf button{flex:none;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.88rem;font-weight:600;min-height:40px;min-width:44px;justify-content:center;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.mf button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.mf button{flex:none;display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:.86rem;font-weight:600;min-height:40px;min-width:40px;justify-content:center;padding:0 9px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.mf button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .mf button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .mf button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .map{position:relative;height:62vh;height:62svh;min-height:320px;max-height:680px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#dfe7ea;z-index:0}
@@ -155,7 +156,7 @@ ol.steps li{margin-bottom:7px}
 .pin.h{border-radius:7px}
 .pin svg{width:16px;height:16px;margin-top:5px;fill:#fff}
 .clu{width:38px;height:38px;border-radius:50%;background:#fff;border:4px solid var(--cc,#10242f);box-shadow:0 1px 5px rgba(0,0,0,.4);color:#10242f;font:700 13px/30px var(--font-body,system-ui);text-align:center}
-.leaflet-popup-content{margin:12px 14px;font:14px/1.45 var(--font-body,system-ui);color:#10242f;min-width:210px}
+.leaflet-popup-content{margin:12px 14px;font:14px/1.45 var(--font-body,system-ui);color:#10242f;min-width:190px}
 .leaflet-popup-content .pk{font-size:12px;color:#566b76;margin:0 0 2px;display:flex;align-items:center;gap:6px}
 .leaflet-popup-content .pk i{width:9px;height:9px;border-radius:50%;flex:none}
 .leaflet-popup-content b{display:block;font-size:15px;margin:0 0 4px}
@@ -213,6 +214,7 @@ a.onmap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   var first=true, mapDay=0;
   function show(h,scroll,fromChip){
     var parts=(h||'').split('-'), id=parts[0], tab=parts[1];
+    if(id==='general'&&tab==='maps'){ mapDay=0; if(window.__mapFilter) window.__mapFilter(0,true); }
     if(id==='map'){ mapDay=parts[1]?parseInt(parts[1].replace('d',''),10)||0:0; id='general'; tab='maps'; if(window.__mapFilter) window.__mapFilter(mapDay,true); }
     if(ids.indexOf(id)<0) id=ids[1]||ids[0];
     panels.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-id')===id)});
@@ -265,6 +267,7 @@ a.onmap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   var mapState=null;
   function loadCss(h){var l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)}
   function loadJs(src){return new Promise(function(ok,bad){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)})}
+  var PLANE_SVG='<svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
   var HOUSE_SVG='<svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>';
   function initMap(){
     var el=document.getElementById('map'); if(!el) return;
@@ -294,7 +297,7 @@ a.onmap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     var markers=D.pts.map(function(p){
       var d=days[p.d]||{c:'#10242f',n:p.d,t:'',d:''};
       var ic=L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14],
-        html:'<div class="pin'+(p.k==='h'?' h':'')+'" style="background:'+d.c+'">'+(p.k==='h'?HOUSE_SVG:p.d)+'</div>'});
+        html:'<div class="pin'+(p.k?' h':'')+'" style="background:'+(p.k==='a'?'#10242f':d.c)+'">'+(p.k==='h'?HOUSE_SVG:p.k==='a'?PLANE_SVG:p.d)+'</div>'});
       var m=L.marker([p.a,p.o],{icon:ic,title:p.n,keyboard:true});
       m.bindPopup(function(){
         var w=document.createElement('div');
@@ -306,13 +309,13 @@ a.onmap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         var a=document.createElement('a');a.href=p.u;a.target='_blank';a.rel='noopener';a.textContent='Открыть в Google Maps';pb.appendChild(a);
         var g=document.createElement('button');g.type='button';g.textContent='Перейти к дню '+d.n;g.onclick=function(){map.closePopup();window.__go('d'+d.n)};pb.appendChild(g);
         w.appendChild(pb); return w;
-      },{maxWidth:280,autoPanPaddingTopLeft:[10,50],autoPanPaddingBottomRight:[10,20]});
-      m._day=p.d; return m;
+      },{maxWidth:Math.max(200,Math.min(280,el.clientWidth-110)),autoPanPaddingTopLeft:[54,50],autoPanPaddingBottomRight:[14,20]});
+      m._day=p.d; m._k=p.k; return m;
     });
     var lines={}; Object.keys(D.r).forEach(function(k){
       var d=days[k]; lines[k]=L.polyline(D.r[k],{color:d?d.c:'#10242f',weight:4,opacity:.8,interactive:false});
     });
-    var lineLayer=L.layerGroup().addTo(map); map.addLayer(cl);
+    var lineLayer=L.layerGroup().addTo(map); map.addLayer(cl); var fixed=L.layerGroup().addTo(map); /* nights and airport are never clustered */
     /* locate me */
     var Loc=L.Control.extend({options:{position:'topleft'},onAdd:function(){
       var b=L.DomUtil.create('button','mbtn leaflet-bar');b.type='button';b.title='Где я';b.setAttribute('aria-label','Показать, где я');
@@ -328,8 +331,10 @@ a.onmap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     function apply(day,fit){
       fb.forEach(function(b){ var on=+b.getAttribute('data-f')===day; b.setAttribute('aria-pressed',on?'true':'false');
         if(on){ var st=b.parentNode, l=b.offsetLeft-st.offsetLeft; if(l<st.scrollLeft||l+b.offsetWidth>st.scrollLeft+st.clientWidth) st.scrollLeft=l-(st.clientWidth-b.offsetWidth)/2; } });
-      cl.clearLayers(); lineLayer.clearLayers();
-      var ms=markers.filter(function(m){return !day||m._day===day}); cl.addLayers(ms);
+      cl.clearLayers(); lineLayer.clearLayers(); fixed.clearLayers();
+      var ms=markers.filter(function(m){return !day||m._day===day});
+      for(var pd=day-1; day>1&&pd>=1; pd--){ var ph=markers.filter(function(m){return m._day===pd&&m._k==='h'}); if(ph.length){ ms.unshift(ph[ph.length-1]); break; } }
+      cl.addLayers(ms.filter(function(m){return !m._k})); ms.forEach(function(m){ if(m._k) fixed.addLayer(m) });
       Object.keys(lines).forEach(function(k){ if(!day||+k===day) lineLayer.addLayer(lines[k]) });
       if(fit){
         var pts=ms.map(function(m){return m.getLatLng()}); if(day&&lines[day]) pts=pts.concat(lines[day].getLatLngs());
@@ -342,6 +347,17 @@ a.onmap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     window.__mapFilter=function(d,fit){ mapDay=d; apply(d,fit) };
     apply(mapDay,true);
   }
+
+  /* drag the day strips with the mouse (touch screens scroll them natively) */
+  [].forEach.call(document.querySelectorAll('.mf, .strip'),function(st){
+    var down=false,sx=0,sl=0,moved=false;
+    st.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'||e.button!==0) return; down=true;moved=false;sx=e.clientX;sl=st.scrollLeft; });
+    window.addEventListener('pointermove',function(e){ if(!down) return; var dx=e.clientX-sx; if(!moved&&Math.abs(dx)>5){moved=true;st.classList.add('drag')} if(moved){st.scrollLeft=sl-dx;e.preventDefault()} });
+    window.addEventListener('pointerup',function(){ if(!down) return; down=false; setTimeout(function(){st.classList.remove('drag');moved=false},0); });
+    st.addEventListener('click',function(e){ if(moved){e.stopPropagation();e.preventDefault();moved=false} },true);
+    st.addEventListener('wheel',function(e){ if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)) return; var mx=st.scrollWidth-st.clientWidth;
+      if(mx>0&&((e.deltaY>0&&st.scrollLeft<mx-1)||(e.deltaY<0&&st.scrollLeft>0))){ st.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
+  });
 
   /* ---------- notes ---------- */
   var areas=[].slice.call(document.querySelectorAll('.notes textarea'));
