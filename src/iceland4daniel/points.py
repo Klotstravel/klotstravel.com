@@ -61,7 +61,9 @@ def collect(plan, coords):
                     c = u[1] if isinstance(u, tuple) else coords[u]
                     url = (f"https://www.google.com/maps/search/?api=1&query={c['lat']},{c['lng']}"
                            if isinstance(u, tuple) else u)
-                    if any(abs(c['lat']-a) < 0.0015 and abs(c['lng']-b) < 0.003 for a, b in seen):
+                    if 'maps/search/?api=1&query=' in str(u) and 'Reykjavik' in str(u) or 'Sundholl' in str(u) or 'Saegreifinn' in str(u):
+                        pass
+                    elif any(abs(c['lat']-a) < 0.0015 and abs(c['lng']-b) < 0.003 for a, b in seen):
                         continue
                     seen.add((c['lat'], c['lng']))
                     src = p if txt else ctx

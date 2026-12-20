@@ -544,5 +544,95 @@
   "lng": -22.6936508,
   "title": "Garður Old Lighthouse",
   "final": "https://www.google.com/maps/place/Gar%C3%B0ur+Old+Lighthouse/@64.0829494,-22.6962257,685m/data=!3m1!1e3!4m6!3m5!1s0x48d60001c7851265:0x8e4f97d950014458!8m2!3d64.0829471!4d-22.6936508!16s%2Fg%2F11byvb52db?authuser=0&entry=tts&skid=ccde98f8-0a69-4575-b518-f22956857c5d"
+ },
+ "https://maps.app.goo.gl/SXt9QS6EHWfFTk6j8": {
+  "lat": 63.7314569,
+  "lng": -18.2079959,
+  "title": "Mossy Lava Fields",
+  "final": "https://www.google.com/maps/place/Mossy+Lava+Fields/@63.7401206,-18.2094673,13.25z/data=!4m6!3m5!1s0x48d0e9f41011ffe9:0xe58189d39e524291!8m2!3d63.7314569!4d-18.2079959!16s%2Fg%2F11gsbbdd4y!18m1!1e1?entry=tts&skid=95573b18-a9eb-4983-96fe-758ac5aaff7b"
+ },
+ "https://maps.app.goo.gl/Yp29RbgPHEsg16Th8": {
+  "lat": 64.1322379,
+  "lng": -21.7366842,
+  "title": "Dalslaug",
+  "final": "https://www.google.com/maps/place/Dalslaug/@64.1153506,-21.7978974,13.5z/data=!4m6!3m5!1s0x48d67366842a1c3d:0xdaff7584e60c408c!8m2!3d64.1322379!4d-21.7366842!16s%2Fg%2F11rp967m7p!18m1!1e1?entry=tts&skid=1deeb172-bf90-43cf-80de-b8daa4915783"
+ },
+ "https://www.google.com/maps/search/?api=1&query=Hallgrimskirkja+Reykjavik": {
+  "lat": 64.1417,
+  "lng": -21.9266,
+  "title": "Hallgrímskirkja",
+  "final": ""
+ },
+ "https://www.google.com/maps/search/?api=1&query=Skolavordustigur+Reykjavik": {
+  "lat": 64.1449,
+  "lng": -21.9296,
+  "title": "Skólavörðustígur",
+  "final": ""
+ },
+ "https://www.google.com/maps/search/?api=1&query=Laugavegur+Reykjavik": {
+  "lat": 64.145,
+  "lng": -21.927,
+  "title": "Laugavegur",
+  "final": ""
+ },
+ "https://www.google.com/maps/search/?api=1&query=Harpa+Concert+Hall+Reykjavik": {
+  "lat": 64.1504,
+  "lng": -21.9326,
+  "title": "Harpa",
+  "final": ""
+ },
+ "https://www.google.com/maps/search/?api=1&query=Sun+Voyager+Reykjavik": {
+  "lat": 64.1476,
+  "lng": -21.9222,
+  "title": "Sólfarið (Sun Voyager)",
+  "final": ""
+ },
+ "https://www.google.com/maps/search/?api=1&query=Old+Harbour+Reykjavik": {
+  "lat": 64.151,
+  "lng": -21.942,
+  "title": "Old Harbour",
+  "final": ""
+ },
+ "https://www.google.com/maps/search/?api=1&query=Saegreifinn+Sea+Baron+Geirsgata+8+Reykjavik": {
+  "lat": 64.1503,
+  "lng": -21.9413,
+  "title": "Sægreifinn",
+  "final": ""
+ },
+ "https://www.google.com/maps/search/?api=1&query=The+Settlement+Exhibition+Adalstraeti+16+Reykjavik": {
+  "lat": 64.1472,
+  "lng": -21.9425,
+  "title": "The Settlement Exhibition",
+  "final": ""
+ },
+ "https://www.google.com/maps/search/?api=1&query=Tjornin+Reykjavik": {
+  "lat": 64.1443,
+  "lng": -21.9418,
+  "title": "Tjörnin",
+  "final": ""
+ },
+ "https://www.google.com/maps/search/?api=1&query=Sundholl+Reykjavikur": {
+  "lat": 64.1428,
+  "lng": -21.9247,
+  "title": "Sundhöll Reykjavíkur",
+  "final": ""
+ },
+ "https://www.google.com/maps/search/?api=1&query=Vesturbaejarlaug+Reykjavik": {
+  "lat": 64.1452,
+  "lng": -21.9622,
+  "title": "Vesturbæjarlaug",
+  "final": ""
+ },
+ "https://www.google.com/maps/search/?api=1&query=Laugardalslaug+Reykjavik": {
+  "lat": 64.1462,
+  "lng": -21.8786,
+  "title": "Laugardalslaug",
+  "final": ""
+ },
+ "https://www.google.com/maps/search/?api=1&query=Arbaejarlaug+Reykjavik": {
+  "lat": 64.1169,
+  "lng": -21.7969,
+  "title": "Árbæjarlaug",
+  "final": ""
  }
 }
