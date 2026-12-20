@@ -139,6 +139,44 @@ ol.steps li{margin-bottom:7px}
   .num.gen{background:#2b4552}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ---------- interactive map ---------- */
+.mapbox{margin:0 0 8px}
+.mf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin:0}
+.mf::-webkit-scrollbar{display:none}
+.mf button{flex:none;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.88rem;font-weight:600;min-height:40px;min-width:44px;justify-content:center;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.mf button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.mf button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mf button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.map{position:relative;height:62vh;height:62svh;min-height:320px;max-height:680px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#dfe7ea;z-index:0}
+.mload{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--muted);font-size:.9rem}
+.mh{margin:8px 0 0}
+.pin{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);color:#fff;font:700 13px/26px var(--font-body,system-ui);text-align:center}
+.pin.h{border-radius:7px}
+.pin svg{width:16px;height:16px;margin-top:5px;fill:#fff}
+.clu{width:38px;height:38px;border-radius:50%;background:#fff;border:4px solid var(--cc,#10242f);box-shadow:0 1px 5px rgba(0,0,0,.4);color:#10242f;font:700 13px/30px var(--font-body,system-ui);text-align:center}
+.leaflet-popup-content{margin:12px 14px;font:14px/1.45 var(--font-body,system-ui);color:#10242f;min-width:210px}
+.leaflet-popup-content .pk{font-size:12px;color:#566b76;margin:0 0 2px;display:flex;align-items:center;gap:6px}
+.leaflet-popup-content .pk i{width:9px;height:9px;border-radius:50%;flex:none}
+.leaflet-popup-content b{display:block;font-size:15px;margin:0 0 4px}
+.leaflet-popup-content p.pt{margin:0 0 10px;color:#33474f}
+.leaflet-popup-content .pb{display:flex;flex-wrap:wrap;gap:6px}
+.leaflet-popup-content .pb a,.leaflet-popup-content .pb button{font:600 13px/1 var(--font-body,system-ui);padding:12px 14px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;min-height:42px}
+.leaflet-popup-content .pb a{background:#1c7593;color:#fff}
+.leaflet-popup-content .pb button{background:#e3eaee;color:#10242f}
+.mbtn{background:#fff;border:0;width:42px;height:42px;display:grid;place-items:center;cursor:pointer;color:#10242f}
+.mbtn svg{width:18px;height:18px;fill:currentColor}
+.mbtn.on{color:#1c7593}
+a.onmap{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;text-decoration:none;color:var(--accent);background:var(--surface-2);border-radius:20px;padding:0 14px 0 10px;min-height:40px;margin:0 0 14px}
+a.onmap svg{width:16px;height:16px;fill:currentColor}
+a.onmap span{font-weight:400;color:var(--muted)}
+a.onmap:hover{background:var(--accent);color:var(--accent-ink)}a.onmap:hover span{color:inherit}
+@media(max-width:600px){.map{height:52vh;height:52svh}}
+.leaflet-touch .leaflet-bar a{width:42px;height:42px;line-height:42px;font-size:22px}
+.leaflet-container a.leaflet-popup-close-button{width:40px;height:40px;font:24px/40px system-ui;top:0;right:0}
+.leaflet-control-layers-base label{padding:9px 4px;font-size:15px}
+.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}
+a.onmap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -170,10 +208,12 @@ ol.steps li{margin-bottom:7px}
     if(!panel.querySelector('.tb[data-tab="'+key+'"]')) key=tbs[0]&&tbs[0].getAttribute('data-tab');
     [].forEach.call(tbs,function(b){b.setAttribute('role','tab');b.setAttribute('aria-selected',b.getAttribute('data-tab')===key?'true':'false')});
     [].forEach.call(tps,function(p){p.hidden=p.getAttribute('data-tab')!==key});
+    if(key==='maps' && panel.getAttribute('data-id')==='general') setTimeout(initMap,0);
   }
-  var first=true;
+  var first=true, mapDay=0;
   function show(h,scroll,fromChip){
     var parts=(h||'').split('-'), id=parts[0], tab=parts[1];
+    if(id==='map'){ mapDay=parts[1]?parseInt(parts[1].replace('d',''),10)||0:0; id='general'; tab='maps'; if(window.__mapFilter) window.__mapFilter(mapDay,true); }
     if(ids.indexOf(id)<0) id=ids[1]||ids[0];
     panels.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-id')===id)});
     btns.forEach(function(b){
@@ -190,12 +230,16 @@ ol.steps li{margin-bottom:7px}
     }
     if(scroll) window.scrollTo(0,0);
   }
-  function go(h,fromChip){ if(history.replaceState) history.replaceState(null,'','#'+h); else location.hash=h; show(h,true,fromChip); }
+  window.__go=function(h){go(h,false,true)};
+  function go(h,fromChip,push){ if(push&&history.pushState) history.pushState(null,'','#'+h); else if(history.replaceState) history.replaceState(null,'','#'+h); else location.hash=h; show(h,true,fromChip); }
+  window.addEventListener('popstate',function(){show(location.hash.slice(1),true)});
   btns.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();go(b.getAttribute('data-t'),true)})});
+  [].forEach.call(document.querySelectorAll('a.onmap'),function(a){if(!a.getAttribute('data-map')) return; a.addEventListener('click',function(e){e.preventDefault();go('map-d'+a.getAttribute('data-map'),false,true)})});
   [].forEach.call(document.querySelectorAll('.tb'),function(b){
     b.addEventListener('click',function(){
       var p=b.closest('.panel'), k=b.getAttribute('data-tab');
       setTab(p,k);
+      if(k==='maps'&&window.__mapFilter){ mapDay=0; window.__mapFilter(0,true); }
       if(history.replaceState) history.replaceState(null,'','#'+p.getAttribute('data-id')+(k==='desc'||k==='tips'?'':'-'+k));
     });
   });
@@ -215,6 +259,89 @@ ol.steps li{margin-bottom:7px}
   }
   eq(); var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(eq,100)});
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(eq);
+
+
+  /* ---------- interactive map (Leaflet + OpenStreetMap, loaded only when the map tab opens) ---------- */
+  var mapState=null;
+  function loadCss(h){var l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)}
+  function loadJs(src){return new Promise(function(ok,bad){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)})}
+  var HOUSE_SVG='<svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>';
+  function initMap(){
+    var el=document.getElementById('map'); if(!el) return;
+    if(mapState){ if(mapState.map){ mapState.map.invalidateSize(); mapState.apply(mapDay,true);} return; }
+    mapState={};
+    loadCss('lib/leaflet.css'); loadCss('lib/MarkerCluster.css');
+    Promise.all([loadJs('lib/leaflet.js').then(function(){return loadJs('lib/leaflet.markercluster.js')}),
+                 fetch('files/map.json').then(function(r){return r.json()})]).then(function(res){ build(el,res[1]); },
+      function(){ el.querySelector('.mload').textContent='Карта не загрузилась. Проверьте интернет и обновите страницу.'; });
+  }
+  function build(el,D){
+    var L=window.L; el.innerHTML='';
+    var map=L.map(el,{zoomControl:true,attributionControl:true,tap:false}).setView([64.9,-18.8],6);
+    var street=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy; <a href="https://carto.com/">CARTO</a>'}).addTo(map);
+    var sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'&copy; Esri'});
+    var lc=L.control.layers({'Карта':street,'Спутник':sat},null,{position:'topright'}).addTo(map);
+    var lt=lc.getContainer().querySelector('.leaflet-control-layers-toggle'); if(lt){lt.title='Карта или спутник';lt.setAttribute('aria-label','Карта или спутник')}
+    /* keep the opened popup below the sticky header */
+    map.on('popupopen',function(e){ setTimeout(function(){ var pe=e.popup.getElement(); if(!pe) return; var r=pe.getBoundingClientRect(), hb=document.querySelector('.bar'), top=(hb?hb.getBoundingClientRect().bottom:0)+8;
+      if(r.top<top) window.scrollBy(0,r.top-top); else if(r.bottom>window.innerHeight-8 && r.height<window.innerHeight-top) window.scrollBy(0,r.bottom-window.innerHeight+8); },300); });
+    var days={}; D.days.forEach(function(d){days[d.n]=d});
+    var cl=L.markerClusterGroup({maxClusterRadius:38,disableClusteringAtZoom:13,showCoverageOnHover:false,spiderfyOnMaxZoom:true,
+      iconCreateFunction:function(c){
+        var ch=c.getAllChildMarkers(), d0=ch[0]._day, same=ch.every(function(m){return m._day===d0});
+        return L.divIcon({html:'<div class="clu" style="--cc:'+(same&&days[d0]?days[d0].c:'#10242f')+'">'+c.getChildCount()+'</div>',className:'',iconSize:[38,38]})}});
+    var markers=D.pts.map(function(p){
+      var d=days[p.d]||{c:'#10242f',n:p.d,t:'',d:''};
+      var ic=L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14],
+        html:'<div class="pin'+(p.k==='h'?' h':'')+'" style="background:'+d.c+'">'+(p.k==='h'?HOUSE_SVG:p.d)+'</div>'});
+      var m=L.marker([p.a,p.o],{icon:ic,title:p.n,keyboard:true});
+      m.bindPopup(function(){
+        var w=document.createElement('div');
+        var k=document.createElement('p');k.className='pk';var ci=document.createElement('i');ci.style.background=d.c;k.appendChild(ci);
+        k.appendChild(document.createTextNode('День '+d.n+' · '+d.d));w.appendChild(k);
+        var b=document.createElement('b');b.textContent=p.n;w.appendChild(b);
+        var t=(p.t||'').replace(/\s+/g,' ').trim(); if(t && t!==p.n){ if(t.length>180) t=t.slice(0,177).replace(/\s\S*$/,'')+'…'; var pt=document.createElement('p');pt.className='pt';pt.textContent=t;w.appendChild(pt); }
+        var pb=document.createElement('div');pb.className='pb';
+        var a=document.createElement('a');a.href=p.u;a.target='_blank';a.rel='noopener';a.textContent='Открыть в Google Maps';pb.appendChild(a);
+        var g=document.createElement('button');g.type='button';g.textContent='Перейти к дню '+d.n;g.onclick=function(){map.closePopup();window.__go('d'+d.n)};pb.appendChild(g);
+        w.appendChild(pb); return w;
+      },{maxWidth:280,autoPanPaddingTopLeft:[10,50],autoPanPaddingBottomRight:[10,20]});
+      m._day=p.d; return m;
+    });
+    var lines={}; Object.keys(D.r).forEach(function(k){
+      var d=days[k]; lines[k]=L.polyline(D.r[k],{color:d?d.c:'#10242f',weight:4,opacity:.8,interactive:false});
+    });
+    var lineLayer=L.layerGroup().addTo(map); map.addLayer(cl);
+    /* locate me */
+    var Loc=L.Control.extend({options:{position:'topleft'},onAdd:function(){
+      var b=L.DomUtil.create('button','mbtn leaflet-bar');b.type='button';b.title='Где я';b.setAttribute('aria-label','Показать, где я');
+      b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 3h-2.07A7 7 0 0 0 13 5.07V3h-2v2.07A7 7 0 0 0 5.07 11H3v2h2.07A7 7 0 0 0 11 18.93V21h2v-2.07A7 7 0 0 0 18.93 13H21z"/></svg>';
+      L.DomEvent.disableClickPropagation(b);
+      b.onclick=function(){b.classList.add('on');map.locate({setView:true,maxZoom:12})}; return b;}});
+    map.addControl(new Loc());
+    var me=null;
+    map.on('locationfound',function(e){ if(me) map.removeLayer(me); me=L.circleMarker(e.latlng,{radius:8,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1}).addTo(map); });
+    var hintEl=document.querySelector('.mh'), hint0=hintEl?hintEl.textContent:'';
+    map.on('locationerror',function(){ var b=document.querySelector('.mbtn'); if(b) b.classList.remove('on'); if(hintEl){ hintEl.textContent='Не получилось определить, где вы. Разрешите браузеру доступ к геопозиции.'; setTimeout(function(){hintEl.textContent=hint0},6000);} });
+    var fb=[].slice.call(document.querySelectorAll('.mf button'));
+    function apply(day,fit){
+      fb.forEach(function(b){ var on=+b.getAttribute('data-f')===day; b.setAttribute('aria-pressed',on?'true':'false');
+        if(on){ var st=b.parentNode, l=b.offsetLeft-st.offsetLeft; if(l<st.scrollLeft||l+b.offsetWidth>st.scrollLeft+st.clientWidth) st.scrollLeft=l-(st.clientWidth-b.offsetWidth)/2; } });
+      cl.clearLayers(); lineLayer.clearLayers();
+      var ms=markers.filter(function(m){return !day||m._day===day}); cl.addLayers(ms);
+      Object.keys(lines).forEach(function(k){ if(!day||+k===day) lineLayer.addLayer(lines[k]) });
+      if(fit){
+        var pts=ms.map(function(m){return m.getLatLng()}); if(day&&lines[day]) pts=pts.concat(lines[day].getLatLngs());
+        if(pts.length) map.fitBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:13});
+      }
+    }
+    fb.forEach(function(b){ b.addEventListener('click',function(){ var d=+b.getAttribute('data-f'); mapDay=d;
+      if(history.replaceState) history.replaceState(null,'','#'+(d?'map-d'+d:'general-maps')); apply(d,true); }); });
+    mapState={map:map,apply:apply};
+    window.__mapFilter=function(d,fit){ mapDay=d; apply(d,fit) };
+    apply(mapDay,true);
+  }
 
   /* ---------- notes ---------- */
   var areas=[].slice.call(document.querySelectorAll('.notes textarea'));

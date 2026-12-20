@@ -3,6 +3,7 @@ Usage: python3 render.py plan.json coords.json outdir
 """
 import json, sys, os, re, html, zipfile, datetime
 from points import collect, extra_for
+from routes import routes_for
 
 plan = json.load(open(sys.argv[1]))
 coords = json.load(open(sys.argv[2]))
@@ -182,7 +183,8 @@ for day in plan['days']:
     col = PALETTE[(day['n'] - 1) % len(PALETTE)][1]
     chips.append(f'<button class="chip" data-t="{did}" aria-pressed="false"><b>{int(day["dd"])}.{day["mm"]}</b><span>{wd}</span></button>')
     rail.append(f'<a href="#{did}" data-t="{did}"><i style="background:#{col}"></i><b>{int(day["dd"])}.{day["mm"]}</b> {E(day["title"])}</a>')
-    desc = ''.join(block_html(b) for b in day['blocks'])
+    desc = (f'<a class="onmap" href="#map-{did}" data-map="{day["n"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Показать на карте<span> · {npl(npts)}</span></a>'
+            + ''.join(block_html(b) for b in day['blocks']))
     hb = pick(day['blocks'], HOUSE); sb = pick(day['blocks'], SHOP)
     house = ''.join(block_html(b) for b in hb) or EMPTY_HOUSE
     if hb: house += '<p class="empty">Когда жилье будет забронировано, здесь появится ссылка на бронь.</p>' if not any('booking' in (r['u'] or '') or 'airbnb' in (r['u'] or '') for b in hb for p in b for r in p['runs']) else ''
@@ -205,6 +207,14 @@ coll = ''.join(
     for i in range(1, plan['images'] + 1))
 
 maps_html = f'''
+<!--MAP-->
+<div class="mapbox">
+  <div class="mf" role="toolbar" aria-label="Фильтр по дням"><button data-f="0" aria-pressed="true">Все дни</button>{''.join(f'<button data-f="{d["n"]}" aria-pressed="false" style="--c:#{PALETTE[(d["n"]-1)%len(PALETTE)][1]}"><i></i>{d["n"]}</button>' for d in plan['days'])}</div>
+  <div id="map" class="map" aria-label="Карта точек поездки"><p class="mload">Загружаю карту…</p></div>
+  <p class="hint mh">Цветной кружок - точка, цифра в нём - номер дня, домик - жильё. Белый кружок - несколько точек рядом, нажмите на него, чтобы приблизить. Нажмите на точку, чтобы увидеть описание.</p>
+</div>
+<!--/MAP-->
+<h3 class="sh">Файлы для навигаторов</h3>
 <p>Все точки из программы собраны в файлы, по дням. У точки в названии стоит номер дня, например «Д5 · Skógafoss», а цвет метки свой у каждого дня. В описании точки - текст из программы.</p>
 <div class="dl">
   <a class="dlb" href="files/Iceland_July_2027.kml" download><b>Для Google Карт</b><span>Iceland_July_2027.kml</span></a>
@@ -259,5 +269,16 @@ page = (page.replace('%%TITLE%%', E(TITLE)).replace('%%SUB%%', E(SUB))
         .replace('%%COLL%%', coll).replace('%%MAPS%%', maps_html)
         .replace('%%NPTS%%', str(len(pts))))
 open(os.path.join(OUT, 'index.html'), 'w').write(page)
+def kind(p):
+    t = p['name'] + ' ' + p['desc']
+    return 'h' if HOUSE.search(t) and not SHOP.search(t) else ''
+mapdata = {
+    'days': [{'n': d['n'], 't': d['title'], 'd': f'{int(d["dd"])} июля, ' + WD[datetime.date(YEAR, int(d['mm']), int(d['dd'])).weekday()],
+              'c': '#' + PALETTE[(d['n'] - 1) % len(PALETTE)][1]} for d in plan['days']],
+    'pts': [{'d': p['day'], 'n': p['name'], 't': p['desc'][:220], 'u': p['url'], 'a': round(p['lat'], 5), 'o': round(p['lng'], 5), 'k': kind(p)} for p in pts],
+    'r': {str(k): v for k, v in routes_for(pts).items()},
+}
+os.makedirs(os.path.join(OUT, 'files'), exist_ok=True)
+json.dump(mapdata, open(os.path.join(OUT, 'files', 'map.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(pts, open(os.path.join(OUT, '..', 'points_debug.json'), 'w'), ensure_ascii=False, indent=1)
 print('points', len(pts))
