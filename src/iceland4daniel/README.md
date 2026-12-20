@@ -17,7 +17,7 @@
 6. commit, push.
 
 ## Интерактивная карта (с 20.12.2026)
-- Вкладка «Общее → Карты»: Leaflet (файлы в iceland4daniel/lib/), подложка CARTO/OpenStreetMap и спутник Esri, данные в files/map.json (собирает render.py).
+- Вкладка «Общее → Карты»: Leaflet (файлы в iceland4daniel/lib/), подложка OpenStreetMap (CARTO требует ключ) и спутник Esri, данные в files/map.json (собирает render.py).
 - Линия маршрута по дорогам: `python3 routes.py urls` выдаёт адреса OSRM для дней, которых нет в route_cache.json; их надо скачать (например, через Firecrawl, формат rawHtml) и сохранить командой `python3 routes.py add <файл>`. Без кэша день рисуется прямыми отрезками.
 - Ссылки «Показать на карте» в каждом дне ведут на #map-dN.
 - Артефакт Claude: `python3 make_artifact.py` (в артефакте карта не грузится из-за ограничений, там кнопка «Открыть карту» на сайт).

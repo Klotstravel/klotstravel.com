@@ -278,8 +278,8 @@ a.onmap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   function build(el,D){
     var L=window.L; el.innerHTML='';
     var map=L.map(el,{zoomControl:true,attributionControl:true,tap:false}).setView([64.9,-18.8],6);
-    var street=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',
-      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy; <a href="https://carto.com/">CARTO</a>'}).addTo(map);
+    var street=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
     var sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'&copy; Esri'});
     var lc=L.control.layers({'Карта':street,'Спутник':sat},null,{position:'topright'}).addTo(map);
     var lt=lc.getContainer().querySelector('.leaflet-control-layers-toggle'); if(lt){lt.title='Карта или спутник';lt.setAttribute('aria-label','Карта или спутник')}
