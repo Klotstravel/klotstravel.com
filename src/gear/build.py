@@ -96,7 +96,7 @@ for k in ORD:
     if k=='mask': lst+='</ul><h2>Что ещё пригодится</h2><ul>'
     li=''.join(f'<li><a href="{html.escape(u)}" target="_blank" rel="noopener">{n}{', '+w if w else ''}</a> <small>{s}</small></li>' for n,w,u,s in links)
     lst+=f'<li class="it" data-k="{k}"><button class="chk" aria-pressed="false" aria-label="Собрано: {name}">{CK}</button><div><h3>{name}'+(' <i>обязательно</i>' if must else '')+'</h3>'+(f'<p>{full or short}</p>' if full or short else '')+(f'<ul>{li}</ul>' if li else '')+'</div></li>\n'
-data={k:dict(n=name,m=must,t=full or short,p=list(imgs),l=[list(x) for x in links]) for k,name,must,short,full,links,gl,imgs,*_ in G}
+data={k:dict(n=name,m=must,t=full or short,p=[[f,DM[f][2],round(DM[f][2]*SZ0[f][1]/SZ0[f][0],1)] for f in imgs],l=[list(x) for x in links]) for k,name,must,short,full,links,gl,imgs,*_ in G}
 page=f'''<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Что взять в Исландию - Klots Travel</title>
@@ -177,7 +177,7 @@ dialog::backdrop{{background:rgba(20,18,14,.5)}}
 .sh{{padding:20px 20px 24px}}.sh header{{display:flex;justify-content:space-between;gap:12px;align-items:start}}
 .sh h2{{font-size:26px;line-height:1.15}}.sh .must{{color:var(--red);font-weight:500}}
 .x{{flex:none;width:44px;height:44px;margin:-8px -10px 0 0;font-size:30px;line-height:1}}
-.im{{display:flex;justify-content:center;gap:8px;background:#d3cec6 url(../../img/gear/wood.jpg) 0 0/620px;border-radius:12px;margin:12px 0 14px;padding:8px}}.im img{{height:170px;width:auto;max-width:48%;object-fit:contain}}
+.im{{display:flex;justify-content:center;align-items:flex-end;gap:8px;background:#d3cec6 url(../../img/gear/wood.jpg) 0 0/620px;border-radius:12px;margin:12px 0 14px;padding:8px}}.im img{{height:auto;flex:none;align-self:center}}.im img+img,.im img:has(+img){{align-self:flex-end}}
 .sh .t a{{color:var(--red)}}
 .big{{margin-top:12px}}.big a{{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;padding:8px 0;border-top:1px solid #e4e1da;text-decoration:none;line-height:1.25}}
 .big b{{font-weight:500;color:var(--red)}}.big i{{font-style:normal;color:var(--mut);display:block;font-size:15px}}.big em{{font-style:normal;color:var(--mut);font-size:14px;flex:none}}
@@ -211,8 +211,12 @@ function paint(){{
 }}
 for(const e of $$('.it .chk'))e.onclick=()=>tog(e.closest('.it').dataset.k);
 function tog(k){{S[k]=!S[k];try{{localStorage.setItem(KEY,JSON.stringify(S))}}catch(e){{}}paint()}}
+function pics(p){{ // одинаковый масштаб для всех картинок вещи, как на раскладке
+ const w=Math.min(520,innerWidth-40)-16-8*(p.length-1),s=Math.min(170/Math.max(...p.map(a=>a[2])),w/p.reduce((n,a)=>n+a[1],0));
+ return p.map(a=>`<img src="../../img/gear/${{a[0]}}.webp" width="${{Math.floor(a[1]*s)}}" height="${{Math.floor(a[2]*s)}}" style="width:${{Math.floor(a[1]*s)}}px" alt="">`).join('');
+}}
 function show(k){{const g=G[k];
- sh.innerHTML=`<header><div><h2 id="dt">${{g.n}}</h2>${{g.m?'<p class="must">Обязательно</p>':''}}</div><button class="x" aria-label="Закрыть">×</button></header><div class="im">${{g.p.map(p=>`<img src="../../img/gear/${{p}}.webp" alt="">`).join('')}}</div><p class="t">${{g.t}}</p>${{g.l.length?'<div class="big">'+g.l.map(a=>`<a href="${{a[2]}}" target="_blank" rel="noopener"><span><b>${{a[0]}}</b><i>${{a[1]}}</i></span><em>${{a[3]}}</em></a>`).join('')+'</div>':''}}<button class="pack"></button>`;
+ sh.innerHTML=`<header><div><h2 id="dt">${{g.n}}</h2>${{g.m?'<p class="must">Обязательно</p>':''}}</div><button class="x" aria-label="Закрыть">×</button></header><div class="im">${{pics(g.p)}}</div><p class="t">${{g.t}}</p>${{g.l.length?'<div class="big">'+g.l.map(a=>`<a href="${{a[2]}}" target="_blank" rel="noopener"><span><b>${{a[0]}}</b><i>${{a[1]}}</i></span><em>${{a[3]}}</em></a>`).join('')+'</div>':''}}<button class="pack"></button>`;
  const p=sh.querySelector('.pack'),f=()=>{{p.textContent=S[k]?'Собрано. Убрать отметку':'Отметить, что собрано';p.classList.toggle('on',!!S[k])}};f();p.onclick=()=>{{tog(k);f()}};sh.querySelector('.x').onclick=()=>dlg.close();dlg.showModal();dlg.scrollTop=0;
 }}
 stage.addEventListener('click',e=>{{const m=e.target.closest('.pic,.nm');if(m)show(m.dataset.k)}});
