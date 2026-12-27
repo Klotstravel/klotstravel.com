@@ -39,10 +39,10 @@ G=[
 ('shoes','Обувь - две пары',1,'Хотя бы одна непромокаемая','Желательно, чтобы ни одна из них не была кроссовками в сетку, и хотя бы одна должна быть относительно непромокаемой: трекинговые ботинки или кроссовки с мембраной Gore-Tex (GTX) или аналогичной waterproof, ботинки типа Timberland или Blundstone - главное, не то, что промокнет буквально от нескольких капель. Мы будем ходить по земле, по берегам, иногда по грязи, поэтому нужно что-то более-менее стойкое. Вторая пара обязательна на случай, если первая промокнет.',
  [('Merrell Moab 3 Mid GTX','мужские',m1,SO),('Merrell Moab 3 Mid GTX','женские',m2,LA),('Salomon X Ultra 360 Mid GTX','мужские',s1,LA),('Salomon X Ultra 360 Mid GTX','женские',s2,SO)],
  [('Merrell Moab 3 GTX',[(M,m1),(W,m2)]),('Salomon X Ultra GTX',[(M,s1),(W,s2)])],{'boots':((4,345,150),(650,694,264)),'sneakers':((164,339,48),(938,688,88))},(106,396,190),(838,794,330)),
-('swim','Купальник или плавки',0,'Для лагун и купален','Для лагун и горячих купален.',[],[],{'swim':((276,402,82),(662,482,140))},(312,460,160),(732,588,206)),
+('swim','Купальник или плавки',0,'Для лагун и купален','Для лагун и горячих купален.',[],[],{'swimsuit':(0,0),'swim':(0,0)},(312,460,160),(732,588,206)),
 ('slippers','Тапочки-шлёпки и полотенце',0,'Туда же','Для того же самого - лагуны и купальни.',[],[],{'towel':((10,452,74),(858,484,122)),'slides':((92,460,50),(1000,484,92))},(208,486,130),(985,602,280)),
 ]
-MH,DH=531,800
+MH,DH=541,800
 G+=[
 ('glasses','Солнечные очки',0,'Бывает и солнце','Да, в Исландии бывает и солнце.',[],[],{'glasses':((0,0,1),(562,990,116))},(0,0,130),(620,1036,230)),
 ('spf','Крем SPF',0,'Солнце активное, даже когда облачно','В Исландии очень активное солнце, даже когда облачно.',[],[],{'spf':((0,0,1),(355,922,38))},(0,0,130),(374,1036,230)),
@@ -54,9 +54,9 @@ SZ0={p.stem:Image.open(p).size for p in (ROOT/'img/gear').glob('*.webp')}
 ROWS=[
  (102,[(68,[('hoodie',100)],0,'sweater',106),(195,[('rain',100)],0,'rain',124),(322,[('jacket',88)],0,'jacket',124)]),
  (243,[(69,[('thermotop',68),('thermobot',96)],2,'thermo',124),(195,[('rainpants',96)],0,'rainpants',114),(321,[('pants1',96),('pants2',96)],3,'pants',126)]),
- (327,[(68,[('swim',46)],0,'swim',92),(195,[('boots',35),('sneakers',40)],3,'shoes',150),(322,[('towel',45),('slides',42)],5,'slippers',116)]),
- (432,[(68,[('hat',47)],0,'hat',124),(195,[('backpack',60)],0,'backpack',100),(322,[('gloves',46)],0,'gloves',124)]),
- (505,[(68,[('glasses',25)],0,'glasses',124),(195,[('spf',40)],0,'spf',100),(322,[('mask',32)],0,'mask',124)]),
+ (343,[(62,[('swimsuit',62),('swim',40)],4,'swim',92),(195,[('boots',38),('sneakers',44)],3,'shoes',150),(328,[('towel',49),('slides',45)],4,'slippers',116)]),
+ (447,[(68,[('hat',47)],0,'hat',124),(195,[('backpack',60)],0,'backpack',100),(322,[('gloves',46)],0,'gloves',124)]),
+ (517,[(68,[('glasses',21)],0,'glasses',124),(195,[('spf',32)],0,'spf',100),(322,[('mask',27)],0,'mask',124)]),
 ]
 MOB={}
 for bot,cells in ROWS:
@@ -67,8 +67,8 @@ for bot,cells in ROWS:
 # Раскладка компьютера: 5 колонок, 3 ряда, та же запись
 DR=[
  (206,[(125,[('thermotop',138),('thermobot',188)],4,'thermo',220),(363,[('hoodie',200)],0,'sweater',170),(600,[('rain',206)],0,'rain',230),(837,[('jacket',176)],0,'jacket',215),(1075,[('pants1',188),('pants2',188)],8,'pants',220)]),
- (508,[(125,[('rainpants',160)],0,'rainpants',220),(363,[('towel',96),('slides',82)],8,'slippers',180),(600,[('boots',62),('sneakers',74)],5,'shoes',240),(837,[('swim',96)],0,'swim',215),(1075,[('backpack',136)],0,'backpack',220)]),
- (722,[(125,[('hat',84)],0,'hat',200),(363,[('glasses',40)],0,'glasses',215),(600,[('spf',84)],0,'spf',190),(837,[('mask',54)],0,'mask',215),(1075,[('gloves',84)],0,'gloves',200)]),
+ (508,[(125,[('rainpants',160)],0,'rainpants',220),(363,[('towel',96),('slides',82)],8,'slippers',180),(600,[('boots',62),('sneakers',74)],5,'shoes',240),(837,[('swimsuit',134),('swim',84)],10,'swim',215),(1075,[('backpack',136)],0,'backpack',220)]),
+ (722,[(125,[('hat',84)],0,'hat',200),(363,[('glasses',36)],0,'glasses',215),(600,[('spf',74)],0,'spf',190),(837,[('mask',48)],0,'mask',215),(1075,[('gloves',84)],0,'gloves',200)]),
 ]
 DM={}
 for bot,cells in DR:
@@ -130,7 +130,7 @@ a{{color:inherit}}h1,h2,h3,p{{margin:0}}
 h1{{font-size:20px;line-height:1.1;font-weight:700}}
 .plate p{{font-size:12.5px;line-height:1.25;margin-top:1px}}
 .box{{container-type:inline-size;max-width:480px;margin:auto}}
-.stage{{--u:min(calc(100cqw/390),max(.83px,calc((100svh - 114px)/{MH})));position:relative;width:calc(390*var(--u));margin:auto;height:calc({MH}*var(--u))}}
+.stage{{--u:min(calc(100cqw/390),max(.81px,calc((100svh - 114px)/{MH})));position:relative;width:calc(390*var(--u));margin:auto;height:calc({MH}*var(--u))}}
 .pic,.lab{{position:absolute;left:calc(var(--mx)*var(--u));top:calc(var(--my)*var(--u))}}
 .pic{{width:calc(var(--mw)*var(--u))}}
 .pic img{{display:block;width:100%;height:auto;filter:drop-shadow(1px 2px 1.5px rgba(30,24,15,.45)) drop-shadow(3px 6px 6px rgba(30,24,15,.28));transition:opacity .2s;pointer-events:none}}
