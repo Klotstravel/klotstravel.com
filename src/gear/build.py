@@ -123,7 +123,7 @@ a{{color:inherit}}h1,h2,h3,p{{margin:0}}
 :focus-visible{{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}}
 .top{{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e4e1da}}
 .top div{{max-width:1240px;margin:auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}}
-.logo{{font-weight:700;font-size:19px;text-decoration:none}}.back{{font-size:15px;color:var(--mut);text-decoration:none;padding:6px 0}}
+.logo{{font-weight:700;font-size:19px;text-decoration:none}}.back{{white-space:nowrap;font-size:15px;color:var(--mut);text-decoration:none;padding:6px 0}}
 .floor{{background:#d3cec6 url(../../img/gear/wood.jpg) 50% 0/520px auto;padding:8px 0 6px}}
 .plate,.lab{{background:#f6ecdb;box-shadow:0 1px 2px rgba(40,30,15,.35),0 3px 8px rgba(40,30,15,.18)}}
 .plate{{width:max-content;max-width:calc(100% - 32px);margin:0 auto 8px;padding:4px 14px 5px;text-align:center}}
@@ -185,6 +185,7 @@ dialog::backdrop{{background:rgba(20,18,14,.5)}}
 @media(prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
 </style></head><body>
 <header class="top"><div><a class="logo" href="../../">KLOTSTRAVEL.COM</a><a class="back" href="../">← Все поездки</a></div></header>
+<script src="../back.js"></script>
 <main>
 <div class="floor"><div class="plate"><h1>Что взять в Исландию</h1><p>Нажмите на вещь, чтобы узнать подробнее</p></div>
 <div class="box"><div class="stage" id="stage">
