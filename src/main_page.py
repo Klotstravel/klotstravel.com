@@ -96,7 +96,7 @@ MIDDLE = """<section class="cover main" id="top" style="background-image:url(img
       <a class="tour reveal" href="trip:summer">
         <div class="ph"><img src="img/cover01.jpg" alt="Исландия летом: ледниковая лагуна" loading="lazy"></div>
         <h3>Исландия лето 2027</h3>
-        <div class="td">Июнь: 3-10, 10-17, 17-24, 24.06-1.07<br>Июль: 1-8, 8-15</div>
+        <div class="td">Июнь: <span class="it">3-10 <span class="seats">(нет мест)</span>,</span> <span class="it">10-17,</span> <span class="it">17-24 <span class="seats">(1 место)</span>,</span> <span class="it">24.06-1.07 <span class="seats">(нет мест)</span></span><br>Июль: 1-8, 8-15</div>
         <p>Водопады, вулканы, гейзеры и космические пейзажи!<br>Запад, юг и центр страны, бесконечный день, цветение люпинов, тупики.</p>
         <span class="go">Подробнее</span>
       </a>

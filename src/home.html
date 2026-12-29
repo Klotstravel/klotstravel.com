@@ -49,6 +49,10 @@ h1{font-size:40px;line-height:1.15;margin:0 0 8px;color:var(--ink);text-align:ce
   .tours{grid-template-columns:1fr;gap:44px}
   .tour h2{font-size:24px;margin-top:18px}
 }
+.seats{color:#b81a1a;letter-spacing:.02em;text-transform:none;white-space:nowrap}
+.cover .seats{font-size:.9em;font-weight:700}
+.it{white-space:nowrap}
+.td .seats,.it .seats{font-weight:400}
 </style>
 </head>
 <body>
@@ -60,7 +64,7 @@ h1{font-size:40px;line-height:1.15;margin:0 0 8px;color:var(--ink);text-align:ce
     <a class="tour" href="trip:summer">
       <div class="ph"><img src="img/cover01.jpg" alt="Исландия летом: ледниковая лагуна"></div>
       <h2>Исландия лето 2027</h2>
-      <div class="dates">Июнь: 3-10, 10-17, 17-24, 24.06-1.07<br>Июль: 1-8, 8-15</div>
+      <div class="dates">Июнь: <span class="it">3-10 <span class="seats">(нет мест)</span>,</span> <span class="it">10-17,</span> <span class="it">17-24 <span class="seats">(1 место)</span>,</span> <span class="it">24.06-1.07 <span class="seats">(нет мест)</span></span><br>Июль: 1-8, 8-15</div>
       <p>Водопады, вулканы, гейзеры и космические пейзажи!<br>Запад, юг и центр страны, бесконечный день, цветение люпинов, тупики.</p>
       <span class="btn">Подробнее</span>
     </a>
