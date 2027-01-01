@@ -139,6 +139,8 @@ def make(t):
     # меню в шапке
     a, b = cut(t, '    <nav>\n      <a href="#about">', '    </nav>')
     t = a + HEADER_NAV + b[len('    </nav>'):]
+    # на главной меню по-прежнему появляется после обложки
+    t = t.replace('class="bottomnav show"', 'class="bottomnav"', 1)
     # середина: от обложки до отзывов
     a, b = cut(t, '<section class="cover"', '<section class="sec" id="reviews">')
     t = a + MIDDLE + b
